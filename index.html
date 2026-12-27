@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YesBearing | Bearing Stock, Dimensions & Instant Quote Estimator</title>
-  <meta name="description" content="Instant factory-direct bearing price, weight, and carton estimator for deep groove ball bearings and tapered roller bearings from Yandian, China." />
+  <title>YesBearing | Bearing Stock, Dimensions, Cross-Reference & Instant Quote</title>
+  <meta name="description" content="Search bearings by model, SKF/NSK/FAG cross-reference, or dimensions (mm/inch). Instant net weight & price estimator, RFQ list, and watermarked PDF specs." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
@@ -27,9 +27,8 @@
       line-height: 1.5;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
 
-    /* Header */
     header {
       background: var(--primary);
       color: #fff;
@@ -47,7 +46,7 @@
     }
     .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
     .logo span { color: #38bdf8; }
-    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; align-items: center; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.92rem; align-items: center; }
     .nav-links a:hover { color: #38bdf8; }
     .badge {
       background: #38bdf8;
@@ -59,18 +58,17 @@
       margin-left: 4px;
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 40px 0 46px;
+      padding: 36px 0 42px;
       text-align: center;
     }
-    .hero h1 { font-size: 1.9rem; margin-bottom: 10px; font-weight: 800; }
-    .hero p { max-width: 720px; margin: 0 auto 22px; color: #dbeafe; font-size: 1rem; }
+    .hero h1 { font-size: 1.85rem; margin-bottom: 10px; font-weight: 800; }
+    .hero p { max-width: 820px; margin: 0 auto 20px; color: #dbeafe; font-size: 0.98rem; }
 
     .search-box {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       gap: 8px;
@@ -84,22 +82,25 @@
       border: none;
       outline: none;
       padding: 12px 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       border: none;
       transition: 0.15s;
+      white-space: nowrap;
     }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #0284c7; }
     .btn-wa { background: var(--wa); color: #fff; }
@@ -108,38 +109,65 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
 
-    .filter-tabs {
+    .toolbar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 15px;
+      align-items: center;
     }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
     .tab {
       background: rgba(255,255,255,0.14);
       color: #fff;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       border: 1px solid transparent;
     }
     .tab.active { background: #fff; color: var(--primary); font-weight: 700; }
 
-    /* Cards & Layout */
-    section { padding: 30px 0; }
-    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
-    .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .unit-switch {
+      display: inline-flex;
+      background: rgba(15, 42, 74, 0.55);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .unit-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .unit-btn.active { background: #38bdf8; color: #0f2a4a; }
+
+    section { padding: 28px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: 1.32rem; font-weight: 800; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
       margin-bottom: 18px;
     }
 
-    /* Not found Yes/No box */
     .not-found-box {
       display: none;
       background: #fffbeb;
@@ -149,7 +177,7 @@
       margin-bottom: 18px;
       text-align: center;
     }
-    .not-found-box h3 { font-size: 1.05rem; color: #92400e; margin-bottom: 10px; }
+    .not-found-box h3 { font-size: 1.05rem; color: #92400e; margin-bottom: 8px; }
     .yn-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
     .direct-contact-reveal {
       display: none;
@@ -158,77 +186,54 @@
       border-top: 1px dashed #fbbf24;
     }
 
-    /* Table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td {
-      padding: 11px 10px;
+      padding: 10px 9px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      white-space: nowrap;
+      vertical-align: middle;
     }
-    th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; white-space: nowrap; }
     tr:hover td { background: #f8fafc; }
-    .qty-input {
-      width: 90px;
-      padding: 6px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.9rem;
+    .eq-text { display: block; font-size: 0.78rem; color: var(--muted); max-width: 240px; white-space: normal; }
+    .dim-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .qty-input { width: 82px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem; }
+    .price-cell { font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .na-tag { color: var(--muted); font-style: italic; font-size: 0.82rem; }
+    .ref-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
     }
-    .price-cell { font-weight: 700; color: var(--primary); }
-    .na-tag { color: var(--muted); font-style: italic; font-size: 0.84rem; }
+    .row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
 
-    /* RFQ Summary Grid */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      margin: 14px 0 18px;
+      margin: 14px 0 16px;
     }
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .stat-value { font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .stat-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-value { font-size: 1.22rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 
-    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-
-    /* Info Grid */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .tier {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      background: #f8fafc;
-    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .tier { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #f8fafc; }
     .tier h4 { color: var(--primary); margin-bottom: 4px; }
-    .tier .fee { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
-    .tier p { font-size: 0.9rem; color: var(--muted); }
+    .tier p { font-size: 0.88rem; color: var(--muted); }
+    .disclaimer { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
 
-    .disclaimer {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    footer {
-      background: var(--primary);
-      color: #cbd5e1;
-      padding: 28px 0;
-      font-size: 0.88rem;
-      margin-top: 20px;
-    }
+    footer { background: var(--primary); color: #cbd5e1; padding: 26px 0; font-size: 0.88rem; margin-top: 18px; }
     footer a { color: #38bdf8; }
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.45rem; }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 1.42rem; }
       .nav-links a.hide-sm { display: none; }
     }
   </style>
@@ -239,7 +244,7 @@
   <div class="container nav">
     <a href="#" class="logo">Yes<span>Bearing</span>.com</a>
     <nav class="nav-links">
-      <a href="#catalog">Stock & Calculator</a>
+      <a href="#catalog">Search & Calculator</a>
       <a href="#rfq">RFQ List <span id="cartCount" class="badge">0</span></a>
       <a href="#shipping" class="hide-sm">Shipping</a>
       <a href="#verification" class="hide-sm">Yandian Verification</a>
@@ -249,37 +254,52 @@
 
 <section class="hero">
   <div class="container">
-    <h1>Bearing Stock & Instant Quote Estimator</h1>
-    <p>Search deep groove ball bearings and tapered roller bearings. Enter your quantity to instantly calculate total price (USD), est. net weight (kg), and estimated cartons — no chat required.</p>
+    <h1>Bearing Stock, Dimensions & Cross-Reference Engine</h1>
+    <p>Search by model, SKF/NSK/FAG/NTN cross-reference, or dimensions (e.g., <code>25x52x15</code>, <code>d=25 D=52 B=15</code>, <code>pillow block</code>). Calculate total price (USD), est. net weight (kg), and cartons — no chat required.</p>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search model (e.g., 6205, 30205, 7205, 32210)..." autocomplete="off" />
+      <input type="text" id="searchInput" placeholder="Search model, SKF/NSK/FAG code, series, or d×D×B (e.g., 6205, 25x52x15, UCP205, NU205)..." autocomplete="off" />
       <button class="btn btn-primary" onclick="renderTable()">Search</button>
     </div>
-    <div class="filter-tabs" id="filterTabs">
-      <button class="tab active" data-cat="ALL">All Models</button>
-      <button class="tab" data-cat="DGBB">Deep Groove Ball (60/62/63)</button>
-      <button class="tab" data-cat="TRB">Tapered Roller (30/32/33/78)</button>
+    <div class="toolbar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" data-cat="ALL">All</button>
+        <button class="tab" data-cat="DGBB">Deep Groove Ball</button>
+        <button class="tab" data-cat="TRB">Tapered Roller</button>
+        <button class="tab" data-cat="MOUNTED">Pillow Block / UC</button>
+        <button class="tab" data-cat="ACBB">Angular Contact</button>
+        <button class="tab" data-cat="NEEDLE">Needle Roller</button>
+        <button class="tab" data-cat="CYL">Cylindrical Roller</button>
+        <button class="tab" data-cat="SELF">Self-Aligning</button>
+        <button class="tab" data-cat="HUB">Wheel Hub</button>
+        <button class="tab" data-cat="AGRI">Agri / Linear / Clutch / Thrust</button>
+      </div>
+      <div class="unit-switch" title="Switch dimension display unit">
+        <button class="unit-btn active" id="btnMm" onclick="setUnit('mm')">mm</button>
+        <button class="unit-btn" id="btnInch" onclick="setUnit('inch')">inch</button>
+      </div>
     </div>
   </div>
 </section>
 
 <main class="container">
-
-  <!-- Catalog & Estimator -->
   <section id="catalog">
-    <div class="section-title">Instant Price & Weight Calculator</div>
-    <p class="section-sub">Showing live reference stock sheet (USD ex-works / local delivery). Enter quantity and click <strong>Add</strong> to build your RFQ list.</p>
+    <div class="section-head">
+      <div>
+        <div class="section-title">Dimension, Cross-Reference & Quote Calculator</div>
+        <div class="section-sub">Stock DGBB & TRB show reference USD pricing; extended catalog series show <strong>On Request</strong> for live factory quotes.</div>
+      </div>
+      <div class="section-sub" id="resultMeta"></div>
+    </div>
 
-    <!-- Not Found Yes/No Prompt -->
     <div id="notFoundBox" class="not-found-box">
-      <h3>Model "<span id="missingModelText"></span>" is not found in our current stock sheet.</h3>
-      <p style="font-size:0.92rem; color:#78350f;">Would you like to ask our team directly for availability and pricing?</p>
+      <h3>Model "<span id="missingModelText"></span>" is not found in our current database.</h3>
+      <p style="font-size:0.92rem; color:#78350f;">Would you like to ask our team directly for availability, cross-reference, and pricing?</p>
       <div class="yn-actions">
         <button class="btn btn-primary" onclick="toggleDirectContact(true)">Yes, Ask Supplier</button>
         <button class="btn btn-outline" onclick="toggleDirectContact(false)">No, Continue Searching</button>
       </div>
       <div id="directContactReveal" class="direct-contact-reveal">
-        <p style="font-size:0.88rem; color:#78350f; margin-bottom:10px;">Send your model directly to our Yandian desk:</p>
+        <p style="font-size:0.88rem; color:#78350f; margin-bottom:10px;">Send your model or dimensions directly to our Yandian desk:</p>
         <div class="yn-actions">
           <a id="missingWaLink" href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank" class="btn btn-wa">Chat on WhatsApp (+8613823231532)</a>
           <a id="missingEmailLink" href="mailto:pusco.jasper@gmail.com" class="btn btn-outline">Email Inquiry (pusco.jasper@gmail.com)</a>
@@ -292,27 +312,27 @@
         <table>
           <thead>
             <tr>
-              <th>Model</th>
-              <th>Type</th>
-              <th>Unit Price (USD)</th>
-              <th>Pcs / Carton</th>
-              <th>Weight / Pc (kg)</th>
-              <th>Quantity</th>
+              <th>Model & Type</th>
+              <th>Dimensions (d×D×B)</th>
+              <th>Cross-Ref / Notes</th>
+              <th>Unit (USD)</th>
+              <th>Pcs/Ctn</th>
+              <th>Net Wt/Pc</th>
+              <th>Qty</th>
               <th>Est. Total</th>
-              <th>Action</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="catalogBody"></tbody>
         </table>
       </div>
-      <p class="disclaimer">* Reference prices in USD for quick estimation. Final confirmed quote may vary slightly based on order volume, packaging, and current raw material cost. Fields marked <em>On Request</em> are not yet listed in our sheet.</p>
+      <p class="disclaimer">* Weights are estimated net bearing weights (excluding cartons, pallets, and packing materials). Reference only; final weight and quote are confirmed before dispatch.</p>
     </div>
   </section>
 
-  <!-- RFQ Cart -->
   <section id="rfq">
     <div class="section-title">Your RFQ / Order Estimate List</div>
-    <p class="section-sub">Review your selected models, total weight, and estimated cartons. Download a watermarked PDF/TXT quote or send it directly when you are satisfied with the price.</p>
+    <p class="section-sub">Download a watermarked PDF/TXT quote or export a single-model PDF Spec from any row above.</p>
 
     <div class="card">
       <div class="table-wrap">
@@ -323,7 +343,7 @@
               <th>Unit Price</th>
               <th>Qty</th>
               <th>Subtotal (USD)</th>
-              <th>Total Weight (kg)</th>
+              <th>Est. Net Wt</th>
               <th>Est. Cartons</th>
               <th>Remove</th>
             </tr>
@@ -354,7 +374,7 @@
       </div>
 
       <div class="actions-row">
-        <button class="btn btn-primary" onclick="downloadPDF()">Download Watermarked PDF Quote</button>
+        <button class="btn btn-primary" onclick="downloadRFQPDF()">Download Watermarked PDF Quote</button>
         <button class="btn btn-outline" onclick="downloadTXT()">Download TXT Summary</button>
         <button class="btn btn-wa" onclick="sendRFQWhatsApp()">Confirm Price on WhatsApp</button>
         <button class="btn btn-outline" onclick="sendRFQEmail()">Send RFQ via Email</button>
@@ -363,22 +383,21 @@
     </div>
   </section>
 
-  <!-- Shipping & Verification -->
   <section id="shipping">
     <div class="two-col">
       <div class="card">
         <div class="section-title">Shipping & Delivery</div>
         <p class="section-sub" style="margin-bottom:10px;">Simple, flexible logistics from Yandian, China:</p>
-        <ul style="padding-left:18px; font-size:0.94rem; color:#334155;">
+        <ul style="padding-left:18px; font-size:0.93rem; color:#334155;">
           <li style="margin-bottom:8px;"><strong>China Warehouse / Forwarder (Recommended):</strong> Provide your China warehouse or freight forwarder address, and we will arrange local delivery directly to them.</li>
           <li style="margin-bottom:8px;"><strong>International Express / Air Freight:</strong> Need an international shipping estimate via DHL/FedEx or air freight? Contact us via Email or WhatsApp with your order list and destination for a quick quote.</li>
-          <li><strong>Weight Note (Reference Only):</strong> Listed weights are estimated net weights of the bearings only (excluding cartons, pallets, and packing materials). Actual shipping weight will be confirmed before shipment.</li>
+          <li><strong>Weight Note (Reference Only):</strong> Listed weights are estimated net weights of the bearings only (excluding cartons, pallets, and packing materials). Actual shipping weight depends on order quantity and packaging and will be confirmed before dispatch.</li>
         </ul>
       </div>
 
       <div class="card" id="verification">
         <div class="section-title">Yandian Supplier Verification</div>
-        <p class="section-sub" style="margin-bottom:10px;">Buying from another supplier in Yandian? Get an independent on-site check before you pay.</p>
+        <p class="section-sub" style="margin-bottom:10px;">Independent on-site checks in Yandian before payment.</p>
         <div class="tier" style="margin-bottom:10px;">
           <h4>Basic Supplier Check — <span style="color:var(--accent);">$49 / visit</span></h4>
           <p>Shopfront & business license verification + one-take warehouse video to confirm real physical stock.</p>
@@ -394,13 +413,12 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
     <div>
-      <strong>YesBearing.com</strong> — Yandian Bearing Stock & Technical Reference<br/>
+      <strong>YesBearing.com</strong> — Yandian Bearing Stock, ISO Dimensions & Cross-Reference<br/>
       Email: <a href="mailto:pusco.jasper@gmail.com">pusco.jasper@gmail.com</a> |
       WhatsApp: <a href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank">+86 138 2323 1532</a>
     </div>
@@ -410,266 +428,288 @@
 
 <script>
 const WA_NUMBER = "8613823231532";
-const WA_SHORT_URL = "https://wa.me/message/3RTZX3UJDRAUL1";
 const CONTACT_EMAIL = "pusco.jasper@gmail.com";
 const SITE_DOMAIN = "yesbearing.com";
 
-// Inventory data extracted strictly from provided sheets.
-// null represents "/" or blank cells in the source images.
+// Schema: m=model, c=category, label=type, d/D/B=ISO mm dimensions, eq=cross-ref/keywords,
+// seal/mat=spec note, p=USD price (null=On Request), q=pcs/carton, w=est. net kg/pc, stock=boolean
 const BEARINGS = [
-  // Deep Groove Ball Bearings - 6000 Series
-  { m: "6000", c: "DGBB", p: 0.32, q: 300, w: 0.0221 },
-  { m: "6001", c: "DGBB", p: 0.37, q: 300, w: 0.024 },
-  { m: "6002", c: "DGBB", p: 0.42, q: 300, w: 0.029 },
-  { m: "6003", c: "DGBB", p: 0.46, q: 300, w: 0.0426 },
-  { m: "6004", c: "DGBB", p: 0.51, q: 300, w: 0.0708 },
-  { m: "6005", c: "DGBB", p: 0.69, q: 210, w: 0.0769 },
-  { m: "6006", c: "DGBB", p: 0.87, q: 140, w: 0.1208 },
-  { m: "6007", c: "DGBB", p: 1.15, q: 140, w: 0.1525 },
-  { m: "6008", c: "DGBB", p: 1.28, q: 90,  w: 0.1953 },
-  { m: "6009", c: "DGBB", p: 1.75, q: 90,  w: 0.24 },
-  { m: "6010", c: "DGBB", p: 1.88, q: 50,  w: 0.25 },
-  { m: "6011", c: "DGBB", p: 2.21, q: 50,  w: 0.371 },
-  { m: "6012", c: "DGBB", p: 2.91, q: 28,  w: 0.395 },
-  { m: "6013", c: "DGBB", p: 3.14, q: 28,  w: 0.427 },
-  { m: "6014", c: "DGBB", p: 3.78, q: 28,  w: 0.597 },
-  { m: "6015", c: "DGBB", p: 4.24, q: 16,  w: 0.631 },
-  { m: "6016", c: "DGBB", p: 5.10, q: 16,  w: 0.85 },
-  { m: "6017", c: "DGBB", p: 6.18, q: 16,  w: 0.896 },
-  { m: "6018", c: "DGBB", p: 7.98, q: 13,  w: 1.14 },
-  { m: "6019", c: "DGBB", p: 9.49, q: 13,  w: 1.19 },
-  { m: "6020", c: "DGBB", p: 10.35, q: 13, w: 1.22 },
+  // Deep Groove Ball Bearings - 6000 (ISO boundary dims + stock prices)
+  { m:"6000", c:"DGBB", label:"Deep Groove Ball", d:10, D:26, B:8, eq:"SKF 6000-2Z/2RSH NSK 6000VV FAG 6000-2RSR GCr15 CN", p:0.32, q:300, w:0.0221, stock:true },
+  { m:"6001", c:"DGBB", label:"Deep Groove Ball", d:12, D:28, B:8, eq:"SKF 6001-2RSH NSK 6001DDU FAG 6001-2RSR GCr15 CN", p:0.37, q:300, w:0.024, stock:true },
+  { m:"6002", c:"DGBB", label:"Deep Groove Ball", d:15, D:32, B:9, eq:"SKF 6002-2RSH NSK 6002DDU FAG 6002-2RSR GCr15 CN", p:0.42, q:300, w:0.029, stock:true },
+  { m:"6003", c:"DGBB", label:"Deep Groove Ball", d:17, D:35, B:10, eq:"SKF 6003-2RSH NSK 6003DDU FAG 6003-2RSR GCr15 CN", p:0.46, q:300, w:0.0426, stock:true },
+  { m:"6004", c:"DGBB", label:"Deep Groove Ball", d:20, D:42, B:12, eq:"SKF 6004-2RSH NSK 6004DDU FAG 6004-2RSR GCr15 CN", p:0.51, q:300, w:0.0708, stock:true },
+  { m:"6005", c:"DGBB", label:"Deep Groove Ball", d:25, D:47, B:12, eq:"SKF 6005-2RSH NSK 6005DDU FAG 6005-2RSR GCr15 CN", p:0.69, q:210, w:0.0769, stock:true },
+  { m:"6006", c:"DGBB", label:"Deep Groove Ball", d:30, D:55, B:13, eq:"SKF 6006-2RSH NSK 6006DDU FAG 6006-2RSR GCr15 CN", p:0.87, q:140, w:0.1208, stock:true },
+  { m:"6007", c:"DGBB", label:"Deep Groove Ball", d:35, D:62, B:14, eq:"SKF 6007-2RSH NSK 6007DDU FAG 6007-2RSR GCr15 CN", p:1.15, q:140, w:0.1525, stock:true },
+  { m:"6008", c:"DGBB", label:"Deep Groove Ball", d:40, D:68, B:15, eq:"SKF 6008-2RSH NSK 6008DDU FAG 6008-2RSR GCr15 CN", p:1.28, q:90, w:0.1953, stock:true },
+  { m:"6009", c:"DGBB", label:"Deep Groove Ball", d:45, D:75, B:16, eq:"SKF 6009-2RSH NSK 6009DDU FAG 6009-2RSR GCr15 CN", p:1.75, q:90, w:0.24, stock:true },
+  { m:"6010", c:"DGBB", label:"Deep Groove Ball", d:50, D:80, B:16, eq:"SKF 6010-2RSH NSK 6010DDU FAG 6010-2RSR GCr15 CN", p:1.88, q:50, w:0.25, stock:true },
+  { m:"6011", c:"DGBB", label:"Deep Groove Ball", d:55, D:90, B:18, eq:"SKF 6011-2RSH NSK 6011DDU FAG 6011-2RSR GCr15 CN", p:2.21, q:50, w:0.371, stock:true },
+  { m:"6012", c:"DGBB", label:"Deep Groove Ball", d:60, D:95, B:18, eq:"SKF 6012-2RSH NSK 6012DDU FAG 6012-2RSR GCr15 CN", p:2.91, q:28, w:0.395, stock:true },
+  { m:"6013", c:"DGBB", label:"Deep Groove Ball", d:65, D:100, B:18, eq:"SKF 6013-2RSH NSK 6013DDU FAG 6013-2RSR GCr15 CN", p:3.14, q:28, w:0.427, stock:true },
+  { m:"6014", c:"DGBB", label:"Deep Groove Ball", d:70, D:110, B:20, eq:"SKF 6014-2RSH NSK 6014DDU FAG 6014-2RSR GCr15 CN", p:3.78, q:28, w:0.597, stock:true },
+  { m:"6015", c:"DGBB", label:"Deep Groove Ball", d:75, D:115, B:20, eq:"SKF 6015-2RSH NSK 6015DDU FAG 6015-2RSR GCr15 CN", p:4.24, q:16, w:0.631, stock:true },
+  { m:"6016", c:"DGBB", label:"Deep Groove Ball", d:80, D:125, B:22, eq:"SKF 6016-2RSH NSK 6016DDU FAG 6016-2RSR GCr15 CN", p:5.10, q:16, w:0.85, stock:true },
+  { m:"6017", c:"DGBB", label:"Deep Groove Ball", d:85, D:130, B:22, eq:"SKF 6017-2RSH NSK 6017DDU FAG 6017-2RSR GCr15 CN", p:6.18, q:16, w:0.896, stock:true },
+  { m:"6018", c:"DGBB", label:"Deep Groove Ball", d:90, D:140, B:24, eq:"SKF 6018-2RSH NSK 6018DDU FAG 6018-2RSR GCr15 CN", p:7.98, q:13, w:1.14, stock:true },
+  { m:"6019", c:"DGBB", label:"Deep Groove Ball", d:95, D:145, B:24, eq:"SKF 6019-2RSH NSK 6019DDU FAG 6019-2RSR GCr15 CN", p:9.49, q:13, w:1.19, stock:true },
+  { m:"6020", c:"DGBB", label:"Deep Groove Ball", d:100, D:150, B:24, eq:"SKF 6020-2RSH NSK 6020DDU FAG 6020-2RSR GCr15 CN", p:10.35, q:13, w:1.22, stock:true },
 
-  // Deep Groove Ball Bearings - 6200 Series
-  { m: "6200", c: "DGBB", p: 0.37, q: 300, w: 0.0339 },
-  { m: "6201", c: "DGBB", p: 0.39, q: 300, w: 0.04 },
-  { m: "6202", c: "DGBB", p: 0.43, q: 300, w: 0.0478 },
-  { m: "6203", c: "DGBB", p: 0.53, q: 300, w: 0.066 },
-  { m: "6204", c: "DGBB", p: 0.69, q: 210, w: 0.1076 },
-  { m: "6205", c: "DGBB", p: 0.75, q: 140, w: 0.131 },
-  { m: "6206", c: "DGBB", p: 0.98, q: 140, w: 0.2016 },
-  { m: "6207", c: "DGBB", p: 1.62, q: 90,  w: 0.3 },
-  { m: "6208", c: "DGBB", p: 1.85, q: 50,  w: 0.37 },
-  { m: "6209", c: "DGBB", p: 2.28, q: 50,  w: 0.42 },
-  { m: "6210", c: "DGBB", p: 2.55, q: 50,  w: 0.4752 },
-  { m: "6211", c: "DGBB", p: 3.58, q: 28,  w: 0.63 },
-  { m: "6212", c: "DGBB", p: 3.92, q: 28,  w: 0.81 },
-  { m: "6213", c: "DGBB", p: 4.56, q: 16,  w: 0.99 },
-  { m: "6214", c: "DGBB", p: 4.88, q: 16,  w: 1.0884 },
-  { m: "6215", c: "DGBB", p: 5.32, q: 16,  w: 1.16 },
-  { m: "6216", c: "DGBB", p: 6.26, q: 13,  w: 1.43 },
-  { m: "6217", c: "DGBB", p: 7.98, q: 13,  w: 1.74 },
-  { m: "6218", c: "DGBB", p: 9.57, q: 6,   w: 2.16 },
-  { m: "6219", c: "DGBB", p: 11.94, q: 6,  w: 2.55 },
-  { m: "6220", c: "DGBB", p: 14.31, q: null, w: 3.16 },
+  // Deep Groove Ball Bearings - 6200
+  { m:"6200", c:"DGBB", label:"Deep Groove Ball", d:10, D:30, B:9, eq:"SKF 6200-2RSH NSK 6200DDU FAG 6200-2RSR GCr15 CN", p:0.37, q:300, w:0.0339, stock:true },
+  { m:"6201", c:"DGBB", label:"Deep Groove Ball", d:12, D:32, B:10, eq:"SKF 6201-2RSH NSK 6201DDU FAG 6201-2RSR GCr15 CN", p:0.39, q:300, w:0.04, stock:true },
+  { m:"6202", c:"DGBB", label:"Deep Groove Ball", d:15, D:35, B:11, eq:"SKF 6202-2RSH NSK 6202DDU FAG 6202-2RSR GCr15 CN", p:0.43, q:300, w:0.0478, stock:true },
+  { m:"6203", c:"DGBB", label:"Deep Groove Ball", d:17, D:40, B:12, eq:"SKF 6203-2RSH NSK 6203DDU FAG 6203-2RSR GCr15 CN", p:0.53, q:300, w:0.066, stock:true },
+  { m:"6204", c:"DGBB", label:"Deep Groove Ball", d:20, D:47, B:14, eq:"SKF 6204-2RSH NSK 6204DDU FAG 6204-2RSR GCr15 CN", p:0.69, q:210, w:0.1076, stock:true },
+  { m:"6205", c:"DGBB", label:"Deep Groove Ball", d:25, D:52, B:15, eq:"SKF 6205-2RSH NSK 6205DDU FAG 6205-2RSR NTN 6205LLU GCr15", p:0.75, q:140, w:0.131, stock:true },
+  { m:"6206", c:"DGBB", label:"Deep Groove Ball", d:30, D:62, B:16, eq:"SKF 6206-2RSH NSK 6206DDU FAG 6206-2RSR GCr15 CN", p:0.98, q:140, w:0.2016, stock:true },
+  { m:"6207", c:"DGBB", label:"Deep Groove Ball", d:35, D:72, B:17, eq:"SKF 6207-2RSH NSK 6207DDU FAG 6207-2RSR GCr15 CN", p:1.62, q:90, w:0.3, stock:true },
+  { m:"6208", c:"DGBB", label:"Deep Groove Ball", d:40, D:80, B:18, eq:"SKF 6208-2RSH NSK 6208DDU FAG 6208-2RSR GCr15 CN", p:1.85, q:50, w:0.37, stock:true },
+  { m:"6209", c:"DGBB", label:"Deep Groove Ball", d:45, D:85, B:19, eq:"SKF 6209-2RSH NSK 6209DDU FAG 6209-2RSR GCr15 CN", p:2.28, q:50, w:0.42, stock:true },
+  { m:"6210", c:"DGBB", label:"Deep Groove Ball", d:50, D:90, B:20, eq:"SKF 6210-2RSH NSK 6210DDU FAG 6210-2RSR GCr15 CN", p:2.55, q:50, w:0.4752, stock:true },
+  { m:"6211", c:"DGBB", label:"Deep Groove Ball", d:55, D:100, B:21, eq:"SKF 6211-2RSH NSK 6211DDU FAG 6211-2RSR GCr15 CN", p:3.58, q:28, w:0.63, stock:true },
+  { m:"6212", c:"DGBB", label:"Deep Groove Ball", d:60, D:110, B:22, eq:"SKF 6212-2RSH NSK 6212DDU FAG 6212-2RSR GCr15 CN", p:3.92, q:28, w:0.81, stock:true },
+  { m:"6213", c:"DGBB", label:"Deep Groove Ball", d:65, D:120, B:23, eq:"SKF 6213-2RSH NSK 6213DDU FAG 6213-2RSR GCr15 CN", p:4.56, q:16, w:0.99, stock:true },
+  { m:"6214", c:"DGBB", label:"Deep Groove Ball", d:70, D:125, B:24, eq:"SKF 6214-2RSH NSK 6214DDU FAG 6214-2RSR GCr15 CN", p:4.88, q:16, w:1.0884, stock:true },
+  { m:"6215", c:"DGBB", label:"Deep Groove Ball", d:75, D:130, B:25, eq:"SKF 6215-2RSH NSK 6215DDU FAG 6215-2RSR GCr15 CN", p:5.32, q:16, w:1.16, stock:true },
+  { m:"6216", c:"DGBB", label:"Deep Groove Ball", d:80, D:140, B:26, eq:"SKF 6216-2RSH NSK 6216DDU FAG 6216-2RSR GCr15 CN", p:6.26, q:13, w:1.43, stock:true },
+  { m:"6217", c:"DGBB", label:"Deep Groove Ball", d:85, D:150, B:28, eq:"SKF 6217-2RSH NSK 6217DDU FAG 6217-2RSR GCr15 CN", p:7.98, q:13, w:1.74, stock:true },
+  { m:"6218", c:"DGBB", label:"Deep Groove Ball", d:90, D:160, B:30, eq:"SKF 6218-2RSH NSK 6218DDU FAG 6218-2RSR GCr15 CN", p:9.57, q:6, w:2.16, stock:true },
+  { m:"6219", c:"DGBB", label:"Deep Groove Ball", d:95, D:170, B:32, eq:"SKF 6219-2RSH NSK 6219DDU FAG 6219-2RSR GCr15 CN", p:11.94, q:6, w:2.55, stock:true },
+  { m:"6220", c:"DGBB", label:"Deep Groove Ball", d:100, D:180, B:34, eq:"SKF 6220-2RSH NSK 6220DDU FAG 6220-2RSR GCr15 CN", p:14.31, q:null, w:3.16, stock:true },
 
-  // Deep Groove Ball Bearings - 6300 Series
-  { m: "6300", c: "DGBB", p: 0.44, q: 300, w: 0.0563 },
-  { m: "6301", c: "DGBB", p: 0.48, q: 300, w: 0.062 },
-  { m: "6302", c: "DGBB", p: 0.65, q: 210, w: 0.087 },
-  { m: "6303", c: "DGBB", p: 0.72, q: 210, w: 0.1147 },
-  { m: "6304", c: "DGBB", p: 0.94, q: 140, w: 0.1485 },
-  { m: "6305", c: "DGBB", p: 1.18, q: 90,  w: 0.2347 },
-  { m: "6306", c: "DGBB", p: 1.85, q: 90,  w: 0.3565 },
-  { m: "6307", c: "DGBB", p: 2.31, q: 50,  w: 0.4668 },
-  { m: "6308", c: "DGBB", p: 2.86, q: 50,  w: 0.65 },
-  { m: "6309", c: "DGBB", p: 3.93, q: 28,  w: 0.8439 },
-  { m: "6310", c: "DGBB", p: 4.58, q: 28,  w: 1.09 },
-  { m: "6311", c: "DGBB", p: 5.72, q: 16,  w: 1.4 },
-  { m: "6312", c: "DGBB", p: 7.28, q: 16,  w: 1.76 },
-  { m: "6313", c: "DGBB", p: 8.63, q: 13,  w: 2.05 },
-  { m: "6314", c: "DGBB", p: 9.92, q: 13,  w: 2.6 },
-  { m: "6315", c: "DGBB", p: 11.32, q: 6,  w: 2.99 },
-  { m: "6316", c: "DGBB", p: 14.34, q: 6,  w: 3.54 },
-  { m: "6317", c: "DGBB", p: 18.05, q: null, w: 4.2 },
-  { m: "6318", c: "DGBB", p: 19.77, q: null, w: 4.9 },
-  { m: "6319", c: "DGBB", p: 26.31, q: null, w: 5.65 },
-  { m: "6320", c: "DGBB", p: 32.77, q: null, w: 6.98 },
+  // Deep Groove Ball Bearings - 6300
+  { m:"6300", c:"DGBB", label:"Deep Groove Ball", d:10, D:35, B:11, eq:"SKF 6300-2RSH NSK 6300DDU FAG 6300-2RSR GCr15 CN", p:0.44, q:300, w:0.0563, stock:true },
+  { m:"6301", c:"DGBB", label:"Deep Groove Ball", d:12, D:37, B:12, eq:"SKF 6301-2RSH NSK 6301DDU FAG 6301-2RSR GCr15 CN", p:0.48, q:300, w:0.062, stock:true },
+  { m:"6302", c:"DGBB", label:"Deep Groove Ball", d:15, D:42, B:13, eq:"SKF 6302-2RSH NSK 6302DDU FAG 6302-2RSR GCr15 CN", p:0.65, q:210, w:0.087, stock:true },
+  { m:"6303", c:"DGBB", label:"Deep Groove Ball", d:17, D:47, B:14, eq:"SKF 6303-2RSH NSK 6303DDU FAG 6303-2RSR GCr15 CN", p:0.72, q:210, w:0.1147, stock:true },
+  { m:"6304", c:"DGBB", label:"Deep Groove Ball", d:20, D:52, B:15, eq:"SKF 6304-2RSH NSK 6304DDU FAG 6304-2RSR GCr15 CN", p:0.94, q:140, w:0.1485, stock:true },
+  { m:"6305", c:"DGBB", label:"Deep Groove Ball", d:25, D:62, B:17, eq:"SKF 6305-2RSH NSK 6305DDU FAG 6305-2RSR GCr15 CN", p:1.18, q:90, w:0.2347, stock:true },
+  { m:"6306", c:"DGBB", label:"Deep Groove Ball", d:30, D:72, B:19, eq:"SKF 6306-2RSH NSK 6306DDU FAG 6306-2RSR GCr15 CN", p:1.85, q:90, w:0.3565, stock:true },
+  { m:"6307", c:"DGBB", label:"Deep Groove Ball", d:35, D:80, B:21, eq:"SKF 6307-2RSH NSK 6307DDU FAG 6307-2RSR GCr15 CN", p:2.31, q:50, w:0.4668, stock:true },
+  { m:"6308", c:"DGBB", label:"Deep Groove Ball", d:40, D:90, B:23, eq:"SKF 6308-2RSH NSK 6308DDU FAG 6308-2RSR GCr15 CN", p:2.86, q:50, w:0.65, stock:true },
+  { m:"6309", c:"DGBB", label:"Deep Groove Ball", d:45, D:100, B:25, eq:"SKF 6309-2RSH NSK 6309DDU FAG 6309-2RSR GCr15 CN", p:3.93, q:28, w:0.8439, stock:true },
+  { m:"6310", c:"DGBB", label:"Deep Groove Ball", d:50, D:110, B:27, eq:"SKF 6310-2RSH NSK 6310DDU FAG 6310-2RSR GCr15 CN", p:4.58, q:28, w:1.09, stock:true },
+  { m:"6311", c:"DGBB", label:"Deep Groove Ball", d:55, D:120, B:29, eq:"SKF 6311-2RSH NSK 6311DDU FAG 6311-2RSR GCr15 CN", p:5.72, q:16, w:1.4, stock:true },
+  { m:"6312", c:"DGBB", label:"Deep Groove Ball", d:60, D:130, B:31, eq:"SKF 6312-2RSH NSK 6312DDU FAG 6312-2RSR GCr15 CN", p:7.28, q:16, w:1.76, stock:true },
+  { m:"6313", c:"DGBB", label:"Deep Groove Ball", d:65, D:140, B:33, eq:"SKF 6313-2RSH NSK 6313DDU FAG 6313-2RSR GCr15 CN", p:8.63, q:13, w:2.05, stock:true },
+  { m:"6314", c:"DGBB", label:"Deep Groove Ball", d:70, D:150, B:35, eq:"SKF 6314-2RSH NSK 6314DDU FAG 6314-2RSR GCr15 CN", p:9.92, q:13, w:2.6, stock:true },
+  { m:"6315", c:"DGBB", label:"Deep Groove Ball", d:75, D:160, B:37, eq:"SKF 6315-2RSH NSK 6315DDU FAG 6315-2RSR GCr15 CN", p:11.32, q:6, w:2.99, stock:true },
+  { m:"6316", c:"DGBB", label:"Deep Groove Ball", d:80, D:170, B:39, eq:"SKF 6316-2RSH NSK 6316DDU FAG 6316-2RSR GCr15 CN", p:14.34, q:6, w:3.54, stock:true },
+  { m:"6317", c:"DGBB", label:"Deep Groove Ball", d:85, D:180, B:41, eq:"SKF 6317-2RSH NSK 6317DDU FAG 6317-2RSR GCr15 CN", p:18.05, q:null, w:4.2, stock:true },
+  { m:"6318", c:"DGBB", label:"Deep Groove Ball", d:90, D:190, B:43, eq:"SKF 6318-2RSH NSK 6318DDU FAG 6318-2RSR GCr15 CN", p:19.77, q:null, w:4.9, stock:true },
+  { m:"6319", c:"DGBB", label:"Deep Groove Ball", d:95, D:200, B:45, eq:"SKF 6319-2RSH NSK 6319DDU FAG 6319-2RSR GCr15 CN", p:26.31, q:null, w:5.65, stock:true },
+  { m:"6320", c:"DGBB", label:"Deep Groove Ball", d:100, D:215, B:47, eq:"SKF 6320-2RSH NSK 6320DDU FAG 6320-2RSR GCr15 CN", p:32.77, q:null, w:6.98, stock:true },
 
-  // Tapered Roller Bearings - 32200 Series
-  { m: "32204 (7504)", c: "TRB", p: 0.95, q: 140, w: 0.163 },
-  { m: "32205 (7505)", c: "TRB", p: 1.15, q: 140, w: 0.191 },
-  { m: "32206 (7506)", c: "TRB", p: 1.26, q: 90,  w: 0.28 },
-  { m: "32207 (7507)", c: "TRB", p: 1.52, q: 50,  w: 0.438 },
-  { m: "32208 (7508)", c: "TRB", p: 1.75, q: 50,  w: 0.52 },
-  { m: "32209 (7509)", c: "TRB", p: 1.81, q: 50,  w: 0.5579 },
-  { m: "32210 (7510)", c: "TRB", p: 2.09, q: 50,  w: 0.6212 },
-  { m: "32211 (7511)", c: "TRB", p: 2.52, q: 28,  w: 0.832 },
-  { m: "32212 (7512)", c: "TRB", p: 3.22, q: 28,  w: 1.13 },
-  { m: "32213 (7513)", c: "TRB", p: 3.85, q: 16,  w: 1.48 },
-  { m: "32214 (7514)", c: "TRB", p: 4.15, q: 16,  w: 1.59 },
-  { m: "32215 (7515)", c: "TRB", p: 4.55, q: 16,  w: 1.6844 },
-  { m: "32216 (7516)", c: "TRB", p: 5.23, q: 13,  w: 2.05 },
-  { m: "32217 (7517)", c: "TRB", p: 6.58, q: 6,   w: 2.6 },
-  { m: "32218 (7518)", c: "TRB", p: 7.65, q: 6,   w: 3.33 },
-  { m: "32219 (7519)", c: "TRB", p: 9.57, q: null, w: 4 },
-  { m: "32220 (7520)", c: "TRB", p: 12.00, q: null, w: 5.125 },
-  { m: "32221 (7521)", c: "TRB", p: 13.92, q: null, w: 6.05 },
-  { m: "32222 (7522)", c: "TRB", p: 16.81, q: null, w: 7.09 },
-  { m: "32224 (7524)", c: "TRB", p: 23.54, q: null, w: 9.05 },
+  // Tapered Roller Bearings - 302 / 303 / 322 / 323 / 320X / 313 / 330 / 331 / 332 / 78
+  { m:"30202 (7202)", c:"TRB", label:"Tapered Roller", d:15, D:35, B:11.75, eq:"SKF 30202 J2/Q NSK HR30202J FAG 30202A", p:0.57, q:300, w:0.055, stock:true },
+  { m:"30203 (7203)", c:"TRB", label:"Tapered Roller", d:17, D:40, B:13.25, eq:"SKF 30203 J2/Q NSK HR30203J FAG 30203A", p:0.55, q:300, w:0.0774, stock:true },
+  { m:"30204 (7204)", c:"TRB", label:"Tapered Roller", d:20, D:47, B:15.25, eq:"SKF 30204 J2/Q NSK HR30204J FAG 30204A", p:0.59, q:210, w:0.124, stock:true },
+  { m:"30205 (7205)", c:"TRB", label:"Tapered Roller", d:25, D:52, B:16.25, eq:"SKF 30205 J2/Q NSK HR30205J FAG 30205A", p:0.65, q:210, w:0.149, stock:true },
+  { m:"30206 (7206)", c:"TRB", label:"Tapered Roller", d:30, D:62, B:17.25, eq:"SKF 30206 J2/Q NSK HR30206J FAG 30206A", p:0.86, q:140, w:0.228, stock:true },
+  { m:"30207 (7207)", c:"TRB", label:"Tapered Roller", d:35, D:72, B:18.25, eq:"SKF 30207 J2/Q NSK HR30207J FAG 30207A", p:1.18, q:90, w:0.33, stock:true },
+  { m:"30208 (7208)", c:"TRB", label:"Tapered Roller", d:40, D:80, B:19.75, eq:"SKF 30208 J2/Q NSK HR30208J FAG 30208A", p:1.49, q:50, w:0.418, stock:true },
+  { m:"30209 (7209)", c:"TRB", label:"Tapered Roller", d:45, D:85, B:20.75, eq:"SKF 30209 J2/Q NSK HR30209J FAG 30209A", p:1.61, q:50, w:0.473, stock:true },
+  { m:"30210 (7210)", c:"TRB", label:"Tapered Roller", d:50, D:90, B:21.75, eq:"SKF 30210 J2/Q NSK HR30210J FAG 30210A", p:1.79, q:50, w:0.536, stock:true },
+  { m:"30211 (7211)", c:"TRB", label:"Tapered Roller", d:55, D:100, B:22.75, eq:"SKF 30211 J2/Q NSK HR30211J FAG 30211A", p:2.22, q:28, w:0.706, stock:true },
+  { m:"30212 (7212)", c:"TRB", label:"Tapered Roller", d:60, D:110, B:23.75, eq:"SKF 30212 J2/Q NSK HR30212J FAG 30212A", p:2.72, q:28, w:0.9029, stock:true },
+  { m:"30213 (7213)", c:"TRB", label:"Tapered Roller", d:65, D:120, B:24.75, eq:"SKF 30213 J2/Q NSK HR30213J FAG 30213A", p:3.25, q:16, w:1.11, stock:true },
+  { m:"30214 (7214)", c:"TRB", label:"Tapered Roller", d:70, D:125, B:26.25, eq:"SKF 30214 J2/Q NSK HR30214J FAG 30214A", p:3.65, q:16, w:1.22, stock:true },
+  { m:"30215 (7215)", c:"TRB", label:"Tapered Roller", d:75, D:130, B:27.25, eq:"SKF 30215 J2/Q NSK HR30215J FAG 30215A", p:3.80, q:13, w:1.38, stock:true },
+  { m:"30216 (7216)", c:"TRB", label:"Tapered Roller", d:80, D:140, B:28.25, eq:"SKF 30216 J2/Q NSK HR30216J FAG 30216A", p:4.65, q:13, w:1.62, stock:true },
+  { m:"30217 (7217)", c:"TRB", label:"Tapered Roller", d:85, D:150, B:30.5, eq:"SKF 30217 J2/Q NSK HR30217J FAG 30217A", p:5.62, q:13, w:2.05, stock:true },
+  { m:"30218 (7218)", c:"TRB", label:"Tapered Roller", d:90, D:160, B:32.5, eq:"SKF 30218 J2/Q NSK HR30218J FAG 30218A", p:6.49, q:6, w:2.49, stock:true },
 
-  // Tapered Roller Bearings - 32300 Series
-  { m: "32303 (7603)", c: "TRB", p: 1.15, q: 140, w: 0.173 },
-  { m: "32304 (7604)", c: "TRB", p: 1.28, q: 140, w: 0.232 },
-  { m: "32305 (7605)", c: "TRB", p: 1.69, q: 90,  w: 0.3621 },
-  { m: "32306 (7606)", c: "TRB", p: 1.99, q: 50,  w: 0.56 },
-  { m: "32307 (7607)", c: "TRB", p: 2.39, q: 28,  w: 0.746 },
-  { m: "32308 (7608)", c: "TRB", p: 2.92, q: 28,  w: 1.04 },
-  { m: "32309 (7609)", c: "TRB", p: 3.72, q: 16,  w: 1.36 },
-  { m: "32310 (7610)", c: "TRB", p: 4.55, q: 13,  w: 1.81 },
-  { m: "32311 (7611)", c: "TRB", p: 6.15, q: null, w: 2.3 },
-  { m: "32312 (7612)", c: "TRB", p: 7.15, q: null, w: 2.85 },
-  { m: "32313 (7613)", c: "TRB", p: 8.83, q: null, w: 3.46 },
-  { m: "32314 (7614)", c: "TRB", p: 10.23, q: null, w: 4.19 },
-  { m: "32315 (7615)", c: "TRB", p: 11.34, q: null, w: 5.2 },
-  { m: "32316 (7616)", c: "TRB", p: 15.34, q: null, w: 6.13 },
-  { m: "32317 (7617)", c: "TRB", p: 17.77, q: null, w: 6.85 },
-  { m: "32318 (7618)", c: "TRB", p: 21.62, q: null, w: 8.41 },
-  { m: "32319 (7619)", c: "TRB", p: 25.46, q: null, w: 9.65 },
-  { m: "32320 (7620)", c: "TRB", p: 31.23, q: null, w: 12.5 },
-  { m: "32322 (7622)", c: "TRB", p: 41.15, q: null, w: 16.4 },
-  { m: "32324 (7624)", c: "TRB", p: 46.92, q: null, w: 21.4 },
+  { m:"30302 (7302)", c:"TRB", label:"Tapered Roller", d:15, D:42, B:14.25, eq:"SKF 30302 J2/Q NSK HR30302J FAG 30302A", p:0.65, q:300, w:0.09, stock:true },
+  { m:"30303 (7303)", c:"TRB", label:"Tapered Roller", d:17, D:47, B:15.25, eq:"SKF 30303 J2/Q NSK HR30303J FAG 30303A", p:0.73, q:210, w:0.127, stock:true },
+  { m:"30304 (7304)", c:"TRB", label:"Tapered Roller", d:20, D:52, B:16.25, eq:"SKF 30304 J2/Q NSK HR30304J FAG 30304A", p:0.73, q:210, w:0.166, stock:true },
+  { m:"30305 (7305)", c:"TRB", label:"Tapered Roller", d:25, D:62, B:18.25, eq:"SKF 30305 J2/Q NSK HR30305J FAG 30305A", p:0.97, q:140, w:0.26, stock:true },
+  { m:"30306 (7306)", c:"TRB", label:"Tapered Roller", d:30, D:72, B:20.75, eq:"SKF 30306 J2/Q NSK HR30306J FAG 30306A", p:1.4, q:90, w:0.383, stock:true },
+  { m:"30307 (7307)", c:"TRB", label:"Tapered Roller", d:35, D:80, B:22.75, eq:"SKF 30307 J2/Q NSK HR30307J FAG 30307A", p:1.68, q:50, w:0.51, stock:true },
+  { m:"30308 (7308)", c:"TRB", label:"Tapered Roller", d:40, D:90, B:25.25, eq:"SKF 30308 J2/Q NSK HR30308J FAG 30308A", p:2.19, q:50, w:0.975, stock:true },
+  { m:"30309 (7309)", c:"TRB", label:"Tapered Roller", d:45, D:100, B:27.25, eq:"SKF 30309 J2/Q NSK HR30309J FAG 30309A", p:2.69, q:28, w:0.971, stock:true },
+  { m:"30310 (7310)", c:"TRB", label:"Tapered Roller", d:50, D:110, B:29.25, eq:"SKF 30310 J2/Q NSK HR30310J FAG 30310A", p:3.29, q:28, w:1.25, stock:true },
+  { m:"30311 (7311)", c:"TRB", label:"Tapered Roller", d:55, D:120, B:31.5, eq:"SKF 30311 J2/Q NSK HR30311J FAG 30311A", p:4.32, q:16, w:1.56, stock:true },
+  { m:"30312 (7312)", c:"TRB", label:"Tapered Roller", d:60, D:130, B:33.5, eq:"SKF 30312 J2/Q NSK HR30312J FAG 30312A", p:5.12, q:16, w:1.95, stock:true },
+  { m:"30313 (7313)", c:"TRB", label:"Tapered Roller", d:65, D:140, B:36, eq:"SKF 30313 J2/Q NSK HR30313J FAG 30313A", p:6.35, q:13, w:2.35, stock:true },
+  { m:"30314 (7314)", c:"TRB", label:"Tapered Roller", d:70, D:150, B:38, eq:"SKF 30314 J2/Q NSK HR30314J FAG 30314A", p:7.15, q:6, w:2.93, stock:true },
+  { m:"30315 (7315)", c:"TRB", label:"Tapered Roller", d:75, D:160, B:40, eq:"SKF 30315 J2/Q NSK HR30315J FAG 30315A", p:8.22, q:6, w:3.49, stock:true },
+  { m:"30316 (7316)", c:"TRB", label:"Tapered Roller", d:80, D:170, B:42.5, eq:"SKF 30316 J2/Q NSK HR30316J FAG 30316A", p:9.85, q:null, w:4.1, stock:true },
+  { m:"30317 (7317)", c:"TRB", label:"Tapered Roller", d:85, D:180, B:44.5, eq:"SKF 30317 J2/Q NSK HR30317J FAG 30317A", p:10.81, q:null, w:4.84, stock:true },
+  { m:"30318 (7318)", c:"TRB", label:"Tapered Roller", d:90, D:190, B:46.5, eq:"SKF 30318 J2/Q NSK HR30318J FAG 30318A", p:12.84, q:null, w:5.63, stock:true },
+  { m:"30319 (7319)", c:"TRB", label:"Tapered Roller", d:95, D:200, B:49.5, eq:"SKF 30319 J2/Q NSK HR30319J FAG 30319A", p:16.68, q:null, w:6.45, stock:true },
+  { m:"30320 (7320)", c:"TRB", label:"Tapered Roller", d:100, D:215, B:51.5, eq:"SKF 30320 J2/Q NSK HR30320J FAG 30320A", p:25.46, q:null, w:7.95, stock:true },
+  { m:"30321 (7321)", c:"TRB", label:"Tapered Roller", d:105, D:225, B:53.5, eq:"SKF 30321 J2/Q NSK HR30321J FAG 30321A", p:31.23, q:null, w:9.09, stock:true },
 
-  // Tapered Roller Bearings - 30300 Series
-  { m: "30302 (7302)", c: "TRB", p: 0.65, q: 300, w: 0.090 },
-  { m: "30303 (7303)", c: "TRB", p: 0.73, q: 210, w: 0.127 },
-  { m: "30304 (7304)", c: "TRB", p: 0.73, q: 210, w: 0.166 },
-  { m: "30305 (7305)", c: "TRB", p: 0.97, q: 140, w: 0.260 },
-  { m: "30306 (7306)", c: "TRB", p: 1.40, q: 90,  w: 0.383 },
-  { m: "30307 (7307)", c: "TRB", p: 1.68, q: 50,  w: 0.510 },
-  { m: "30308 (7308)", c: "TRB", p: 2.19, q: 50,  w: 0.975 },
-  { m: "30309 (7309)", c: "TRB", p: 2.69, q: 28,  w: 0.971 },
-  { m: "30310 (7310)", c: "TRB", p: 3.29, q: 28,  w: 1.250 },
-  { m: "30311 (7311)", c: "TRB", p: 4.32, q: 16,  w: 1.560 },
-  { m: "30312 (7312)", c: "TRB", p: 5.12, q: 16,  w: 1.950 },
-  { m: "30313 (7313)", c: "TRB", p: 6.35, q: 13,  w: 2.350 },
-  { m: "30314 (7314)", c: "TRB", p: 7.15, q: 6,   w: 2.930 },
-  { m: "30315 (7315)", c: "TRB", p: 8.22, q: 6,   w: 3.490 },
-  { m: "30316 (7316)", c: "TRB", p: 9.85, q: null, w: 4.100 },
-  { m: "30317 (7317)", c: "TRB", p: 10.81, q: null, w: 4.840 },
-  { m: "30318 (7318)", c: "TRB", p: 12.84, q: null, w: 5.630 },
-  { m: "30319 (7319)", c: "TRB", p: 16.68, q: null, w: 6.450 },
-  { m: "30320 (7320)", c: "TRB", p: 25.46, q: null, w: 7.950 },
-  { m: "30321 (7321)", c: "TRB", p: 31.23, q: null, w: 9.090 },
+  { m:"32204 (7504)", c:"TRB", label:"Tapered Roller", d:20, D:47, B:19.25, eq:"SKF 32204 J2/Q NSK HR32204J FAG 32204A", p:0.95, q:140, w:0.163, stock:true },
+  { m:"32205 (7505)", c:"TRB", label:"Tapered Roller", d:25, D:52, B:19.25, eq:"SKF 32205 J2/Q NSK HR32205J FAG 32205A", p:1.15, q:140, w:0.191, stock:true },
+  { m:"32206 (7506)", c:"TRB", label:"Tapered Roller", d:30, D:62, B:21.25, eq:"SKF 32206 J2/Q NSK HR32206J FAG 32206A", p:1.26, q:90, w:0.28, stock:true },
+  { m:"32207 (7507)", c:"TRB", label:"Tapered Roller", d:35, D:72, B:24.25, eq:"SKF 32207 J2/Q NSK HR32207J FAG 32207A", p:1.52, q:50, w:0.438, stock:true },
+  { m:"32208 (7508)", c:"TRB", label:"Tapered Roller", d:40, D:80, B:24.75, eq:"SKF 32208 J2/Q NSK HR32208J FAG 32208A", p:1.75, q:50, w:0.52, stock:true },
+  { m:"32209 (7509)", c:"TRB", label:"Tapered Roller", d:45, D:85, B:24.75, eq:"SKF 32209 J2/Q NSK HR32209J FAG 32209A", p:1.81, q:50, w:0.5579, stock:true },
+  { m:"32210 (7510)", c:"TRB", label:"Tapered Roller", d:50, D:90, B:24.75, eq:"SKF 32210 J2/Q NSK HR32210J FAG 32210A", p:2.09, q:50, w:0.6212, stock:true },
+  { m:"32211 (7511)", c:"TRB", label:"Tapered Roller", d:55, D:100, B:26.75, eq:"SKF 32211 J2/Q NSK HR32211J FAG 32211A", p:2.52, q:28, w:0.832, stock:true },
+  { m:"32212 (7512)", c:"TRB", label:"Tapered Roller", d:60, D:110, B:29.75, eq:"SKF 32212 J2/Q NSK HR32212J FAG 32212A", p:3.22, q:28, w:1.13, stock:true },
+  { m:"32213 (7513)", c:"TRB", label:"Tapered Roller", d:65, D:120, B:32.75, eq:"SKF 32213 J2/Q NSK HR32213J FAG 32213A", p:3.85, q:16, w:1.48, stock:true },
+  { m:"32214 (7514)", c:"TRB", label:"Tapered Roller", d:70, D:125, B:33.25, eq:"SKF 32214 J2/Q NSK HR32214J FAG 32214A", p:4.15, q:16, w:1.59, stock:true },
+  { m:"32215 (7515)", c:"TRB", label:"Tapered Roller", d:75, D:130, B:33.25, eq:"SKF 32215 J2/Q NSK HR32215J FAG 32215A", p:4.55, q:16, w:1.6844, stock:true },
+  { m:"32216 (7516)", c:"TRB", label:"Tapered Roller", d:80, D:140, B:35.25, eq:"SKF 32216 J2/Q NSK HR32216J FAG 32216A", p:5.23, q:13, w:2.05, stock:true },
+  { m:"32217 (7517)", c:"TRB", label:"Tapered Roller", d:85, D:150, B:38.5, eq:"SKF 32217 J2/Q NSK HR32217J FAG 32217A", p:6.58, q:6, w:2.6, stock:true },
+  { m:"32218 (7518)", c:"TRB", label:"Tapered Roller", d:90, D:160, B:42.5, eq:"SKF 32218 J2/Q NSK HR32218J FAG 32218A", p:7.65, q:6, w:3.33, stock:true },
+  { m:"32219 (7519)", c:"TRB", label:"Tapered Roller", d:95, D:170, B:45.5, eq:"SKF 32219 J2/Q NSK HR32219J FAG 32219A", p:9.57, q:null, w:4, stock:true },
+  { m:"32220 (7520)", c:"TRB", label:"Tapered Roller", d:100, D:180, B:49, eq:"SKF 32220 J2/Q NSK HR32220J FAG 32220A", p:12, q:null, w:5.125, stock:true },
+  { m:"32221 (7521)", c:"TRB", label:"Tapered Roller", d:105, D:190, B:53, eq:"SKF 32221 J2/Q NSK HR32221J FAG 32221A", p:13.92, q:null, w:6.05, stock:true },
+  { m:"32222 (7522)", c:"TRB", label:"Tapered Roller", d:110, D:200, B:56, eq:"SKF 32222 J2/Q NSK HR32222J FAG 32222A", p:16.81, q:null, w:7.09, stock:true },
+  { m:"32224 (7524)", c:"TRB", label:"Tapered Roller", d:120, D:215, B:61.5, eq:"SKF 32224 J2/Q NSK HR32224J FAG 32224A", p:23.54, q:null, w:9.05, stock:true },
 
-  // Tapered Roller Bearings - 30200 Series
-  { m: "30202 (7202)", c: "TRB", p: 0.57, q: 300, w: 0.055 },
-  { m: "30203 (7203)", c: "TRB", p: 0.55, q: 300, w: 0.0774 },
-  { m: "30204 (7204)", c: "TRB", p: 0.59, q: 210, w: 0.124 },
-  { m: "30205 (7205)", c: "TRB", p: 0.65, q: 210, w: 0.149 },
-  { m: "30206 (7206)", c: "TRB", p: 0.86, q: 140, w: 0.228 },
-  { m: "30207 (7207)", c: "TRB", p: 1.18, q: 90,  w: 0.33 },
-  { m: "30208 (7208)", c: "TRB", p: 1.49, q: 50,  w: 0.418 },
-  { m: "30209 (7209)", c: "TRB", p: 1.61, q: 50,  w: 0.473 },
-  { m: "30210 (7210)", c: "TRB", p: 1.79, q: 50,  w: 0.536 },
-  { m: "30211 (7211)", c: "TRB", p: 2.22, q: 28,  w: 0.706 },
-  { m: "30212 (7212)", c: "TRB", p: 2.72, q: 28,  w: 0.9029 },
-  { m: "30213 (7213)", c: "TRB", p: 3.25, q: 16,  w: 1.11 },
-  { m: "30214 (7214)", c: "TRB", p: 3.65, q: 16,  w: 1.22 },
-  { m: "30215 (7215)", c: "TRB", p: 3.80, q: 13,  w: 1.38 },
-  { m: "30216 (7216)", c: "TRB", p: 4.65, q: 13,  w: 1.62 },
-  { m: "30217 (7217)", c: "TRB", p: 5.62, q: 13,  w: 2.05 },
-  { m: "30218 (7218)", c: "TRB", p: 6.49, q: 6,   w: 2.49 },
+  { m:"32303 (7603)", c:"TRB", label:"Tapered Roller", d:17, D:47, B:20.25, eq:"SKF 32303 J2/Q NSK HR32303J FAG 32303A", p:1.15, q:140, w:0.173, stock:true },
+  { m:"32304 (7604)", c:"TRB", label:"Tapered Roller", d:20, D:52, B:22.25, eq:"SKF 32304 J2/Q NSK HR32304J FAG 32304A", p:1.28, q:140, w:0.232, stock:true },
+  { m:"32305 (7605)", c:"TRB", label:"Tapered Roller", d:25, D:62, B:25.25, eq:"SKF 32305 J2/Q NSK HR32305J FAG 32305A", p:1.69, q:90, w:0.3621, stock:true },
+  { m:"32306 (7606)", c:"TRB", label:"Tapered Roller", d:30, D:72, B:28.75, eq:"SKF 32306 J2/Q NSK HR32306J FAG 32306A", p:1.99, q:50, w:0.56, stock:true },
+  { m:"32307 (7607)", c:"TRB", label:"Tapered Roller", d:35, D:80, B:32.75, eq:"SKF 32307 J2/Q NSK HR32307J FAG 32307A", p:2.39, q:28, w:0.746, stock:true },
+  { m:"32308 (7608)", c:"TRB", label:"Tapered Roller", d:40, D:90, B:35.25, eq:"SKF 32308 J2/Q NSK HR32308J FAG 32308A", p:2.92, q:28, w:1.04, stock:true },
+  { m:"32309 (7609)", c:"TRB", label:"Tapered Roller", d:45, D:100, B:38.25, eq:"SKF 32309 J2/Q NSK HR32309J FAG 32309A", p:3.72, q:16, w:1.36, stock:true },
+  { m:"32310 (7610)", c:"TRB", label:"Tapered Roller", d:50, D:110, B:42.25, eq:"SKF 32310 J2/Q NSK HR32310J FAG 32310A", p:4.55, q:13, w:1.81, stock:true },
+  { m:"32311 (7611)", c:"TRB", label:"Tapered Roller", d:55, D:120, B:45.5, eq:"SKF 32311 J2/Q NSK HR32311J FAG 32311A", p:6.15, q:null, w:2.3, stock:true },
+  { m:"32312 (7612)", c:"TRB", label:"Tapered Roller", d:60, D:130, B:48.5, eq:"SKF 32312 J2/Q NSK HR32312J FAG 32312A", p:7.15, q:null, w:2.85, stock:true },
+  { m:"32313 (7613)", c:"TRB", label:"Tapered Roller", d:65, D:140, B:51, eq:"SKF 32313 J2/Q NSK HR32313J FAG 32313A", p:8.83, q:null, w:3.46, stock:true },
+  { m:"32314 (7614)", c:"TRB", label:"Tapered Roller", d:70, D:150, B:54, eq:"SKF 32314 J2/Q NSK HR32314J FAG 32314A", p:10.23, q:null, w:4.19, stock:true },
+  { m:"32315 (7615)", c:"TRB", label:"Tapered Roller", d:75, D:160, B:58, eq:"SKF 32315 J2/Q NSK HR32315J FAG 32315A", p:11.34, q:null, w:5.2, stock:true },
+  { m:"32316 (7616)", c:"TRB", label:"Tapered Roller", d:80, D:170, B:61.5, eq:"SKF 32316 J2/Q NSK HR32316J FAG 32316A", p:15.34, q:null, w:6.13, stock:true },
+  { m:"32317 (7617)", c:"TRB", label:"Tapered Roller", d:85, D:180, B:63.5, eq:"SKF 32317 J2/Q NSK HR32317J FAG 32317A", p:17.77, q:null, w:6.85, stock:true },
+  { m:"32318 (7618)", c:"TRB", label:"Tapered Roller", d:90, D:190, B:67.5, eq:"SKF 32318 J2/Q NSK HR32318J FAG 32318A", p:21.62, q:null, w:8.41, stock:true },
+  { m:"32319 (7619)", c:"TRB", label:"Tapered Roller", d:95, D:200, B:71.5, eq:"SKF 32319 J2/Q NSK HR32319J FAG 32319A", p:25.46, q:null, w:9.65, stock:true },
+  { m:"32320 (7620)", c:"TRB", label:"Tapered Roller", d:100, D:215, B:77.5, eq:"SKF 32320 J2/Q NSK HR32320J FAG 32320A", p:31.23, q:null, w:12.5, stock:true },
+  { m:"32322 (7622)", c:"TRB", label:"Tapered Roller", d:110, D:240, B:84.5, eq:"SKF 32322 J2/Q NSK HR32322J FAG 32322A", p:41.15, q:null, w:16.4, stock:true },
+  { m:"32324 (7624)", c:"TRB", label:"Tapered Roller", d:120, D:260, B:90.5, eq:"SKF 32324 J2/Q NSK HR32324J FAG 32324A", p:46.92, q:null, w:21.4, stock:true },
 
-  // Tapered Roller Bearings - 33000 Series
-  { m: "33005 (3007105)", c: "TRB", p: 1.25, q: 210, w: 0.129 },
-  { m: "33006 (3007106)", c: "TRB", p: 1.36, q: 140, w: 0.2 },
-  { m: "33007 (3007107)", c: "TRB", p: 1.46, q: 90,  w: 0.25 },
-  { m: "33008 (3007108)", c: "TRB", p: 1.58, q: 90,  w: 0.306 },
-  { m: "33009 (3007109)", c: "TRB", p: 1.93, q: 50,  w: 0.398 },
-  { m: "33010 (3007110)", c: "TRB", p: 2.01, q: 50,  w: 0.433 },
-  { m: "33011 (3007111)", c: "TRB", p: 2.52, q: 28,  w: 0.651 },
-  { m: "33012 (3007112)", c: "TRB", p: 2.72, q: 28,  w: 0.71 },
-  { m: "33013 (3007113)", c: "TRB", p: 2.92, q: 28,  w: 0.78 },
-  { m: "33014 (3007114)", c: "TRB", p: 3.32, q: 28,  w: 1.1 },
-  { m: "33015 (3007115)", c: "TRB", p: 3.65, q: 16,  w: 1.15 },
-  { m: "33016 (3007116)", c: "TRB", p: 4.85, q: 16,  w: 1.6 },
-  { m: "33017 (3007117)", c: "TRB", p: 5.25, q: 13,  w: 1.69 },
-  { m: "33018 (3007118)", c: "TRB", p: 5.90, q: 13,  w: 2.19 },
-  { m: "33019 (3007119)", c: "TRB", p: 6.19, q: 6,   w: 2.3 },
-  { m: "33020 (3007120)", c: "TRB", p: 6.59, q: 6,   w: 2.38 },
-  { m: "33021 (3007121)", c: "TRB", p: 7.45, q: 6,   w: 3.04 },
+  { m:"32004X (2007104)", c:"TRB", label:"Tapered Roller", d:20, D:42, B:15, eq:"SKF 32004 X/Q NSK HR32004XJ", p:0.63, q:300, w:0.097, stock:true },
+  { m:"32005X (2007105)", c:"TRB", label:"Tapered Roller", d:25, D:47, B:15, eq:"SKF 32005 X/Q NSK HR32005XJ", p:0.65, q:210, w:0.112, stock:true },
+  { m:"32006X (2007106)", c:"TRB", label:"Tapered Roller", d:30, D:55, B:17, eq:"SKF 32006 X/Q NSK HR32006XJ", p:0.86, q:140, w:0.17, stock:true },
+  { m:"32007X (2007107)", c:"TRB", label:"Tapered Roller", d:35, D:62, B:18, eq:"SKF 32007 X/Q NSK HR32007XJ", p:0.98, q:140, w:0.224, stock:true },
+  { m:"32008X (2007108)", c:"TRB", label:"Tapered Roller", d:40, D:68, B:19, eq:"SKF 32008 X/Q NSK HR32008XJ", p:1.08, q:90, w:0.271, stock:true },
+  { m:"32009X (2007109)", c:"TRB", label:"Tapered Roller", d:45, D:75, B:20, eq:"SKF 32009 X/Q NSK HR32009XJ", p:1.26, q:90, w:0.3351, stock:true },
+  { m:"32010X (2007110)", c:"TRB", label:"Tapered Roller", d:50, D:80, B:20, eq:"SKF 32010 X/Q NSK HR32010XJ", p:1.43, q:50, w:0.374, stock:true },
+  { m:"32011X (2007111)", c:"TRB", label:"Tapered Roller", d:55, D:90, B:23, eq:"SKF 32011 X/Q NSK HR32011XJ", p:1.81, q:50, w:0.557, stock:true },
+  { m:"32012X (2007112)", c:"TRB", label:"Tapered Roller", d:60, D:95, B:23, eq:"SKF 32012 X/Q NSK HR32012XJ", p:2.02, q:28, w:0.58, stock:true },
+  { m:"32013X (2007113)", c:"TRB", label:"Tapered Roller", d:65, D:100, B:23, eq:"SKF 32013 X/Q NSK HR32013XJ", p:2.12, q:28, w:0.629, stock:true },
+  { m:"32014X (2007114)", c:"TRB", label:"Tapered Roller", d:70, D:110, B:25, eq:"SKF 32014 X/Q NSK HR32014XJ", p:2.72, q:28, w:0.84, stock:true },
+  { m:"32015X (2007115)", c:"TRB", label:"Tapered Roller", d:75, D:115, B:25, eq:"SKF 32015 X/Q NSK HR32015XJ", p:3.32, q:16, w:0.888, stock:true },
+  { m:"32016X (2007116)", c:"TRB", label:"Tapered Roller", d:80, D:125, B:29, eq:"SKF 32016 X/Q NSK HR32016XJ", p:3.85, q:16, w:1.28, stock:true },
+  { m:"32017X (2007117)", c:"TRB", label:"Tapered Roller", d:85, D:130, B:29, eq:"SKF 32017 X/Q NSK HR32017XJ", p:3.8, q:16, w:1.3137, stock:true },
+  { m:"32018X (2007118)", c:"TRB", label:"Tapered Roller", d:90, D:140, B:32, eq:"SKF 32018 X/Q NSK HR32018XJ", p:4.85, q:13, w:1.74, stock:true },
+  { m:"32019X (2007119)", c:"TRB", label:"Tapered Roller", d:95, D:145, B:32, eq:"SKF 32019 X/Q NSK HR32019XJ", p:5.23, q:13, w:1.81, stock:true },
 
-  // Tapered Roller Bearings - 33200 Series
-  { m: "33205 (3007205)", c: "TRB", p: 1.06, q: 90, w: 0.220 },
-  { m: "33206 (3007206)", c: "TRB", p: 1.48, q: 50, w: 0.350 },
-  { m: "33207 (3007207)", c: "TRB", p: 2.08, q: 50, w: 0.510 },
-  { m: "33208 (3007208)", c: "TRB", p: 2.29, q: 28, w: 0.718 },
-  { m: "33209 (3007209)", c: "TRB", p: 2.49, q: 28, w: 0.790 },
-  { m: "33210 (3007210)", c: "TRB", p: 2.92, q: 28, w: 0.851 },
-  { m: "33211 (3007211)", c: "TRB", p: 3.42, q: 16, w: 1.160 },
-  { m: "33212 (3007212)", c: "TRB", p: 4.55, q: 16, w: 1.550 },
-  { m: "33213 (3007213)", c: "TRB", p: 4.95, q: null, w: 1.980 },
-  { m: "33214 (3007214)", c: "TRB", p: 5.35, q: null, w: 2.090 },
-  { m: "33215 (3007215)", c: "TRB", p: 5.63, q: null, w: 2.180 },
-  { m: "33216 (3007216)", c: "TRB", p: 7.23, q: null, w: 2.900 },
-  { m: "33217 (3007217)", c: "TRB", p: 8.63, q: null, w: 3.550 },
-  { m: "33218 (3007218)", c: "TRB", p: 10.92, q: null, w: 4.550 },
-  { m: "33219 (3007219)", c: "TRB", p: 14.18, q: null, w: 5.510 },
-  { m: "33220 (3007220)", c: "TRB", p: 16.35, q: null, w: 6.700 },
-  { m: "33221 (3007221)", c: "TRB", p: 22.58, q: null, w: 8.000 },
+  { m:"33005 (3007105)", c:"TRB", label:"Tapered Roller", d:25, D:47, B:17, eq:"SKF 33005/Q FAG 33005", p:1.25, q:210, w:0.129, stock:true },
+  { m:"33006 (3007106)", c:"TRB", label:"Tapered Roller", d:30, D:55, B:20, eq:"SKF 33006/Q FAG 33006", p:1.36, q:140, w:0.2, stock:true },
+  { m:"33007 (3007107)", c:"TRB", label:"Tapered Roller", d:35, D:62, B:21, eq:"SKF 33007/Q FAG 33007", p:1.46, q:90, w:0.25, stock:true },
+  { m:"33008 (3007108)", c:"TRB", label:"Tapered Roller", d:40, D:68, B:22, eq:"SKF 33008/Q FAG 33008", p:1.58, q:90, w:0.306, stock:true },
+  { m:"33009 (3007109)", c:"TRB", label:"Tapered Roller", d:45, D:75, B:24, eq:"SKF 33009/Q FAG 33009", p:1.93, q:50, w:0.398, stock:true },
+  { m:"33010 (3007110)", c:"TRB", label:"Tapered Roller", d:50, D:80, B:24, eq:"SKF 33010/Q FAG 33010", p:2.01, q:50, w:0.433, stock:true },
+  { m:"33011 (3007111)", c:"TRB", label:"Tapered Roller", d:55, D:90, B:27, eq:"SKF 33011/Q FAG 33011", p:2.52, q:28, w:0.651, stock:true },
+  { m:"33012 (3007112)", c:"TRB", label:"Tapered Roller", d:60, D:95, B:27, eq:"SKF 33012/Q FAG 33012", p:2.72, q:28, w:0.71, stock:true },
+  { m:"33013 (3007113)", c:"TRB", label:"Tapered Roller", d:65, D:100, B:27, eq:"SKF 33013/Q FAG 33013", p:2.92, q:28, w:0.78, stock:true },
+  { m:"33014 (3007114)", c:"TRB", label:"Tapered Roller", d:70, D:110, B:31, eq:"SKF 33014/Q FAG 33014", p:3.32, q:28, w:1.1, stock:true },
+  { m:"33015 (3007115)", c:"TRB", label:"Tapered Roller", d:75, D:115, B:31, eq:"SKF 33015/Q FAG 33015", p:3.65, q:16, w:1.15, stock:true },
+  { m:"33016 (3007116)", c:"TRB", label:"Tapered Roller", d:80, D:125, B:36, eq:"SKF 33016/Q FAG 33016", p:4.85, q:16, w:1.6, stock:true },
+  { m:"33017 (3007117)", c:"TRB", label:"Tapered Roller", d:85, D:130, B:36, eq:"SKF 33017/Q FAG 33017", p:5.25, q:13, w:1.69, stock:true },
+  { m:"33018 (3007118)", c:"TRB", label:"Tapered Roller", d:90, D:140, B:39, eq:"SKF 33018/Q FAG 33018", p:5.9, q:13, w:2.19, stock:true },
+  { m:"33019 (3007119)", c:"TRB", label:"Tapered Roller", d:95, D:145, B:39, eq:"SKF 33019/Q FAG 33019", p:6.19, q:6, w:2.3, stock:true },
+  { m:"33020 (3007120)", c:"TRB", label:"Tapered Roller", d:100, D:150, B:39, eq:"SKF 33020/Q FAG 33020", p:6.59, q:6, w:2.38, stock:true },
+  { m:"33021 (3007121)", c:"TRB", label:"Tapered Roller", d:105, D:160, B:43, eq:"SKF 33021/Q FAG 33021", p:7.45, q:6, w:3.04, stock:true },
 
-  // Tapered Roller Bearings - 33100 Series
-  { m: "33108 (3007708)", c: "TRB", p: 1.99, q: 50, w: 0.5 },
-  { m: "33109 (3007709)", c: "TRB", p: 2.19, q: 28, w: 0.534 },
-  { m: "33110 (3007710)", c: "TRB", p: 2.52, q: 28, w: 0.569 },
-  { m: "33111 (3007711)", c: "TRB", p: 3.12, q: 28, w: 0.854 },
-  { m: "33112 (3007712)", c: "TRB", p: 3.32, q: 28, w: 0.916 },
-  { m: "33113 (3007713)", c: "TRB", p: 3.92, q: 16, w: 1.27 },
-  { m: "33114 (3007714)", c: "TRB", p: 4.55, q: 16, w: 1.68 },
-  { m: "33115 (3007715)", c: "TRB", p: 4.75, q: 13, w: 1.77 },
-  { m: "33116 (3007716)", c: "TRB", p: 5.55, q: 13, w: 1.87 },
-  { m: "33117 (3007717)", c: "TRB", p: 7.03, q: 6,  w: 2.43 },
-  { m: "33118 (3007718)", c: "TRB", p: 7.63, q: 6,  w: 3.11 },
-  { m: "33119 (3007719)", c: "TRB", p: 9.94, q: null, w: 3.94 },
-  { m: "33120 (3007720)", c: "TRB", p: 11.74, q: null, w: 4.3 },
-  { m: "33121 (3007721)", c: "TRB", p: 13.46, q: null, w: 5.3 },
-  { m: "33122 (3007722)", c: "TRB", p: 14.81, q: null, w: 5.5 },
-  { m: "33124 (3007724)", c: "TRB", p: 19.69, q: null, w: 7.7 },
+  { m:"33205 (3007205)", c:"TRB", label:"Tapered Roller", d:25, D:52, B:22, eq:"SKF 33205/Q FAG 33205", p:1.06, q:90, w:0.22, stock:true },
+  { m:"33206 (3007206)", c:"TRB", label:"Tapered Roller", d:30, D:62, B:25, eq:"SKF 33206/Q FAG 33206", p:1.48, q:50, w:0.35, stock:true },
+  { m:"33207 (3007207)", c:"TRB", label:"Tapered Roller", d:35, D:72, B:29, eq:"SKF 33207/Q FAG 33207", p:2.08, q:50, w:0.51, stock:true },
+  { m:"33208 (3007208)", c:"TRB", label:"Tapered Roller", d:40, D:80, B:32, eq:"SKF 33208/Q FAG 33208", p:2.29, q:28, w:0.718, stock:true },
+  { m:"33209 (3007209)", c:"TRB", label:"Tapered Roller", d:45, D:85, B:32, eq:"SKF 33209/Q FAG 33209", p:2.49, q:28, w:0.79, stock:true },
+  { m:"33210 (3007210)", c:"TRB", label:"Tapered Roller", d:50, D:90, B:32, eq:"SKF 33210/Q FAG 33210", p:2.92, q:28, w:0.851, stock:true },
+  { m:"33211 (3007211)", c:"TRB", label:"Tapered Roller", d:55, D:100, B:35, eq:"SKF 33211/Q FAG 33211", p:3.42, q:16, w:1.16, stock:true },
+  { m:"33212 (3007212)", c:"TRB", label:"Tapered Roller", d:60, D:110, B:38, eq:"SKF 33212/Q FAG 33212", p:4.55, q:16, w:1.55, stock:true },
+  { m:"33213 (3007213)", c:"TRB", label:"Tapered Roller", d:65, D:120, B:41, eq:"SKF 33213/Q FAG 33213", p:4.95, q:null, w:1.98, stock:true },
+  { m:"33214 (3007214)", c:"TRB", label:"Tapered Roller", d:70, D:125, B:41, eq:"SKF 33214/Q FAG 33214", p:5.35, q:null, w:2.09, stock:true },
+  { m:"33215 (3007215)", c:"TRB", label:"Tapered Roller", d:75, D:130, B:41, eq:"SKF 33215/Q FAG 33215", p:5.63, q:null, w:2.18, stock:true },
+  { m:"33216 (3007216)", c:"TRB", label:"Tapered Roller", d:80, D:140, B:46, eq:"SKF 33216/Q FAG 33216", p:7.23, q:null, w:2.9, stock:true },
+  { m:"33217 (3007217)", c:"TRB", label:"Tapered Roller", d:85, D:150, B:49, eq:"SKF 33217/Q FAG 33217", p:8.63, q:null, w:3.55, stock:true },
+  { m:"33218 (3007218)", c:"TRB", label:"Tapered Roller", d:90, D:160, B:55, eq:"SKF 33218/Q FAG 33218", p:10.92, q:null, w:4.55, stock:true },
+  { m:"33219 (3007219)", c:"TRB", label:"Tapered Roller", d:95, D:170, B:58, eq:"SKF 33219/Q FAG 33219", p:14.18, q:null, w:5.51, stock:true },
+  { m:"33220 (3007220)", c:"TRB", label:"Tapered Roller", d:100, D:180, B:63, eq:"SKF 33220/Q FAG 33220", p:16.35, q:null, w:6.7, stock:true },
+  { m:"33221 (3007221)", c:"TRB", label:"Tapered Roller", d:105, D:190, B:68, eq:"SKF 33221/Q FAG 33221", p:22.58, q:null, w:8, stock:true },
 
-  // Tapered Roller Bearings - 32000X Series
-  { m: "32004X (2007104)", c: "TRB", p: 0.63, q: 300, w: 0.097 },
-  { m: "32005X (2007105)", c: "TRB", p: 0.65, q: 210, w: 0.112 },
-  { m: "32006X (2007106)", c: "TRB", p: 0.86, q: 140, w: 0.17 },
-  { m: "32007X (2007107)", c: "TRB", p: 0.98, q: 140, w: 0.224 },
-  { m: "32008X (2007108)", c: "TRB", p: 1.08, q: 90,  w: 0.271 },
-  { m: "32009X (2007109)", c: "TRB", p: 1.26, q: 90,  w: 0.3351 },
-  { m: "32010X (2007110)", c: "TRB", p: 1.43, q: 50,  w: 0.374 },
-  { m: "32011X (2007111)", c: "TRB", p: 1.81, q: 50,  w: 0.557 },
-  { m: "32012X (2007112)", c: "TRB", p: 2.02, q: 28,  w: 0.58 },
-  { m: "32013X (2007113)", c: "TRB", p: 2.12, q: 28,  w: 0.629 },
-  { m: "32014X (2007114)", c: "TRB", p: 2.72, q: 28,  w: 0.84 },
-  { m: "32015X (2007115)", c: "TRB", p: 3.32, q: 16,  w: 0.888 },
-  { m: "32016X (2007116)", c: "TRB", p: 3.85, q: 16,  w: 1.28 },
-  { m: "32017X (2007117)", c: "TRB", p: 3.80, q: 16,  w: 1.3137 },
-  { m: "32018X (2007118)", c: "TRB", p: 4.85, q: 13,  w: 1.74 },
-  { m: "32019X (2007119)", c: "TRB", p: 5.23, q: 13,  w: 1.81 },
+  { m:"33108 (3007708)", c:"TRB", label:"Tapered Roller", d:40, D:80, B:30, eq:"SKF 33108/Q FAG 33108", p:1.99, q:50, w:0.5, stock:true },
+  { m:"33109 (3007709)", c:"TRB", label:"Tapered Roller", d:45, D:85, B:30, eq:"SKF 33109/Q FAG 33109", p:2.19, q:28, w:0.534, stock:true },
+  { m:"33110 (3007710)", c:"TRB", label:"Tapered Roller", d:50, D:90, B:30, eq:"SKF 33110/Q FAG 33110", p:2.52, q:28, w:0.569, stock:true },
+  { m:"33111 (3007711)", c:"TRB", label:"Tapered Roller", d:55, D:100, B:35, eq:"SKF 33111/Q FAG 33111", p:3.12, q:28, w:0.854, stock:true },
+  { m:"33112 (3007712)", c:"TRB", label:"Tapered Roller", d:60, D:110, B:36, eq:"SKF 33112/Q FAG 33112", p:3.32, q:28, w:0.916, stock:true },
+  { m:"33113 (3007713)", c:"TRB", label:"Tapered Roller", d:65, D:120, B:41, eq:"SKF 33113/Q FAG 33113", p:3.92, q:16, w:1.27, stock:true },
+  { m:"33114 (3007714)", c:"TRB", label:"Tapered Roller", d:70, D:125, B:41, eq:"SKF 33114/Q FAG 33114", p:4.55, q:16, w:1.68, stock:true },
+  { m:"33115 (3007715)", c:"TRB", label:"Tapered Roller", d:75, D:130, B:41, eq:"SKF 33115/Q FAG 33115", p:4.75, q:13, w:1.77, stock:true },
+  { m:"33116 (3007716)", c:"TRB", label:"Tapered Roller", d:80, D:140, B:44, eq:"SKF 33116/Q FAG 33116", p:5.55, q:13, w:1.87, stock:true },
+  { m:"33117 (3007717)", c:"TRB", label:"Tapered Roller", d:85, D:150, B:49, eq:"SKF 33117/Q FAG 33117", p:7.03, q:6, w:2.43, stock:true },
+  { m:"33118 (3007718)", c:"TRB", label:"Tapered Roller", d:90, D:160, B:55, eq:"SKF 33118/Q FAG 33118", p:7.63, q:6, w:3.11, stock:true },
+  { m:"33119 (3007719)", c:"TRB", label:"Tapered Roller", d:95, D:170, B:58, eq:"SKF 33119/Q FAG 33119", p:9.94, q:null, w:3.94, stock:true },
+  { m:"33120 (3007720)", c:"TRB", label:"Tapered Roller", d:100, D:180, B:63, eq:"SKF 33120/Q FAG 33120", p:11.74, q:null, w:4.3, stock:true },
+  { m:"33121 (3007721)", c:"TRB", label:"Tapered Roller", d:105, D:190, B:65, eq:"SKF 33121/Q FAG 33121", p:13.46, q:null, w:5.3, stock:true },
+  { m:"33122 (3007722)", c:"TRB", label:"Tapered Roller", d:110, D:200, B:69, eq:"SKF 33122/Q FAG 33122", p:14.81, q:null, w:5.5, stock:true },
+  { m:"33124 (3007724)", c:"TRB", label:"Tapered Roller", d:120, D:215, B:76, eq:"SKF 33124/Q FAG 33124", p:19.69, q:null, w:7.7, stock:true },
 
-  // Tapered Roller Bearings - 7800 Series (blank carton qty & weight)
-  { m: "7813", c: "TRB", p: 3.40, q: null, w: null },
-  { m: "7815", c: "TRB", p: 6.40, q: null, w: null },
-  { m: "7816", c: "TRB", p: 6.60, q: null, w: null },
-  { m: "7819", c: "TRB", p: 9.00, q: null, w: null },
-  { m: "7821", c: "TRB", p: 11.60, q: null, w: null },
+  { m:"31303 (27303)", c:"TRB", label:"Tapered Roller", d:17, D:47, B:15.25, eq:"SKF 31303 FAG 31303", p:0.85, q:210, w:0.127, stock:true },
+  { m:"31304 (27304)", c:"TRB", label:"Tapered Roller", d:20, D:52, B:16.25, eq:"SKF 31304 FAG 31304", p:1.15, q:210, w:0.166, stock:true },
+  { m:"31305 (27305)", c:"TRB", label:"Tapered Roller", d:25, D:62, B:18.25, eq:"SKF 31305 FAG 31305", p:1.46, q:140, w:0.26, stock:true },
+  { m:"31306 (27306)", c:"TRB", label:"Tapered Roller", d:30, D:72, B:20.75, eq:"SKF 31306 FAG 31306", p:1.8, q:90, w:0.383, stock:true },
+  { m:"31307 (27307)", c:"TRB", label:"Tapered Roller", d:35, D:80, B:22.75, eq:"SKF 31307 FAG 31307", p:2.09, q:50, w:0.51, stock:true },
+  { m:"31308 (27308)", c:"TRB", label:"Tapered Roller", d:40, D:90, B:25.25, eq:"SKF 31308 FAG 31308", p:2.89, q:50, w:0.975, stock:true },
+  { m:"31309 (27309)", c:"TRB", label:"Tapered Roller", d:45, D:100, B:27.25, eq:"SKF 31309 FAG 31309", p:3.32, q:28, w:0.935, stock:true },
+  { m:"31310 (27310)", c:"TRB", label:"Tapered Roller", d:50, D:110, B:29.25, eq:"SKF 31310 FAG 31310", p:3.92, q:28, w:1.25, stock:true },
+  { m:"31311 (27311)", c:"TRB", label:"Tapered Roller", d:55, D:120, B:31.5, eq:"SKF 31311 FAG 31311", p:4.76, q:16, w:1.56, stock:true },
+  { m:"31312 (27312)", c:"TRB", label:"Tapered Roller", d:60, D:130, B:33.5, eq:"SKF 31312 FAG 31312", p:5.92, q:16, w:1.95, stock:true },
+  { m:"31313 (27313)", c:"TRB", label:"Tapered Roller", d:65, D:140, B:36, eq:"SKF 31313 FAG 31313", p:6.77, q:13, w:2.35, stock:true },
 
-  // Tapered Roller Bearings - 31300 Series
-  { m: "31303 (27303)", c: "TRB", p: 0.85, q: 210, w: 0.127 },
-  { m: "31304 (27304)", c: "TRB", p: 1.15, q: 210, w: 0.166 },
-  { m: "31305 (27305)", c: "TRB", p: 1.46, q: 140, w: 0.260 },
-  { m: "31306 (27306)", c: "TRB", p: 1.80, q: 90,  w: 0.383 },
-  { m: "31307 (27307)", c: "TRB", p: 2.09, q: 50,  w: 0.510 },
-  { m: "31308 (27308)", c: "TRB", p: 2.89, q: 50,  w: 0.975 },
-  { m: "31309 (27309)", c: "TRB", p: 3.32, q: 28,  w: 0.935 },
-  { m: "31310 (27310)", c: "TRB", p: 3.92, q: 28,  w: 1.250 },
-  { m: "31311 (27311)", c: "TRB", p: 4.76, q: 16,  w: 1.560 },
-  { m: "31312 (27312)", c: "TRB", p: 5.92, q: 16,  w: 1.950 },
-  { m: "31313 (27313)", c: "TRB", p: 6.77, q: 13,  w: 2.350 }
+  { m:"7813", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:3.4, q:null, w:null, stock:true },
+  { m:"7815", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:6.4, q:null, w:null, stock:true },
+  { m:"7816", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:6.6, q:null, w:null, stock:true },
+  { m:"7819", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:9, q:null, w:null, stock:true },
+  { m:"7821", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:11.6, q:null, w:null, stock:true },
+
+  // Extended Catalog: Pillow Block / UC / Block Bearing
+  { m:"UC205", c:"MOUNTED", label:"UC Insert Bearing", d:25, D:52, B:34.1, eq:"FY 25 TF / SKF YAR 205-2F / pillow bearing / block bearing", p:null, q:null, w:0.18, stock:false },
+  { m:"UCP205", c:"MOUNTED", label:"Pillow Block Bearing", d:25, D:null, B:null, eq:"SY 25 TF / SKF SY 25 TF / pillow block / block bearing", p:null, q:null, w:0.82, stock:false },
+  { m:"UCP206", c:"MOUNTED", label:"Pillow Block Bearing", d:30, D:null, B:null, eq:"SY 30 TF / SKF SY 30 TF / pillow block / uc bearing", p:null, q:null, w:1.15, stock:false },
+  { m:"UCF205", c:"MOUNTED", label:"4-Bolt Flange Block", d:25, D:null, B:null, eq:"FY 25 FM / SKF FY 25 TF / flange bearing", p:null, q:null, w:0.89, stock:false },
+
+  // Extended Catalog: Angular Contact Ball Bearings
+  { m:"7205B", c:"ACBB", label:"Angular Contact", d:25, D:52, B:15, eq:"SKF 7205 BECBM / NSK 7205B / FAG B7205-C-T-P4S", p:null, q:null, w:0.13, stock:false },
+  { m:"7306B", c:"ACBB", label:"Angular Contact", d:30, D:72, B:19, eq:"SKF 7306 BECBM / NSK 7306B / FAG 7306B", p:null, q:null, w:0.35, stock:false },
+
+  // Extended Catalog: Needle Roller Bearings
+  { m:"HK2520", c:"NEEDLE", label:"Needle Roller Cup", d:25, D:32, B:20, eq:"SKF HK 2520 / INA HK2520 / NTN HMK2520", p:null, q:null, w:0.032, stock:false },
+  { m:"RNA4905", c:"NEEDLE", label:"Machined Needle", d:30, D:42, B:17, eq:"INA RNA4905 / SKF RNA 4905", p:null, q:null, w:0.068, stock:false },
+
+  // Extended Catalog: Cylindrical Roller Bearings
+  { m:"NU205", c:"CYL", label:"Cylindrical Roller", d:25, D:52, B:15, eq:"SKF NU 205 ECP / NSK NU205EM / FAG NU205-E-XL", p:null, q:null, w:0.14, stock:false },
+  { m:"NJ306", c:"CYL", label:"Cylindrical Roller", d:30, D:72, B:19, eq:"SKF NJ 306 ECP / NSK NJ306EM / FAG NJ306-E-XL", p:null, q:null, w:0.38, stock:false },
+
+  // Extended Catalog: Self-Aligning Ball Bearings
+  { m:"1205", c:"SELF", label:"Self-Aligning Ball", d:25, D:52, B:15, eq:"SKF 1205 EKTN9 / NSK 1205 / FAG 1205-TVH", p:null, q:null, w:0.14, stock:false },
+  { m:"2206", c:"SELF", label:"Self-Aligning Ball", d:30, D:62, B:20, eq:"SKF 2206 E-2RS1TN9 / NSK 2206 / FAG 2206", p:null, q:null, w:0.26, stock:false },
+
+  // Extended Catalog: Wheel Hub Bearings
+  { m:"DAC35680037", c:"HUB", label:"Wheel Hub Bearing", d:35, D:68, B:37, eq:"wheel hub / 35x68x37 / automotive hub", p:null, q:null, w:0.56, stock:false },
+  { m:"BAH0036", c:"HUB", label:"Wheel Hub Bearing", d:39, D:72, B:37, eq:"SKF BAH-0036 / wheel hub bearing", p:null, q:null, w:0.62, stock:false },
+
+  // Extended Catalog: Agricultural, Linear Slide Blocks, Clutch, Thrust
+  { m:"GW208PPB8", c:"AGRI", label:"Agricultural Bearing", d:null, D:null, B:null, eq:"agricultural machinery / disc harrow / DS208TT5", p:null, q:null, w:0.52, stock:false },
+  { m:"LM12UU", c:"AGRI", label:"Linear Bearing", d:12, D:21, B:30, eq:"slide blocks and linear bearings / LM12 / linear motion", p:null, q:null, w:0.042, stock:false },
+  { m:"RCT32SA", c:"AGRI", label:"Clutch Release Bearing", d:32, D:null, B:null, eq:"clutch bearings / NSK 50TKZ3204 / release bearing", p:null, q:null, w:0.18, stock:false },
+  { m:"51105", c:"AGRI", label:"Thrust Ball Bearing", d:25, D:42, B:11, eq:"thrust bearings / SKF 51105 / FAG 51105", p:null, q:null, w:0.075, stock:false }
 ];
 
 let activeCat = "ALL";
+let unitMode = "mm";
 let cart = [];
 
-// Tab Switching
 document.getElementById("filterTabs").addEventListener("click", (e) => {
   if (!e.target.classList.contains("tab")) return;
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -677,62 +717,103 @@ document.getElementById("filterTabs").addEventListener("click", (e) => {
   activeCat = e.target.dataset.cat;
   renderTable();
 });
-
 document.getElementById("searchInput").addEventListener("input", renderTable);
 
+function setUnit(u) {
+  unitMode = u;
+  document.getElementById("btnMm").classList.toggle("active", u === "mm");
+  document.getElementById("btnInch").classList.toggle("active", u === "inch");
+  renderTable();
+  renderCart();
+}
+
+function fmtDimVal(v) {
+  if (v === null || v === undefined) return "—";
+  return unitMode === "inch" ? (v / 25.4).toFixed(3) : String(v);
+}
+
+function fmtDims(item) {
+  if (item.d == null && item.D == null && item.B == null) return `<span class="na-tag">On Request</span>`;
+  const unit = unitMode === "inch" ? "in" : "mm";
+  return `${fmtDimVal(item.d)}×${fmtDimVal(item.D)}×${fmtDimVal(item.B)} ${unit}`;
+}
+
+function fmtWeight(w) {
+  if (w === null || w === undefined) return `<span class="na-tag">On Request</span>`;
+  return unitMode === "inch" ? `${(w * 2.20462).toFixed(3)} lb` : `${w} kg`;
+}
+
+function matchesQuery(item, rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const nums = q.match(/\d+(?:\.\d+)?/g);
+  if (nums && nums.length >= 2 && /[x*×/=\s]|d=|id|od/i.test(q)) {
+    const targets = [item.d, item.D, item.B].map(v => (v == null ? "" : String(v)));
+    const allMatch = nums.every(n => targets.includes(n));
+    if (allMatch) return true;
+  }
+  const hay = `${item.m} ${item.label} ${item.eq || ""} ${item.d || ""}x${item.D || ""}x${item.B || ""}`.toLowerCase();
+  return q.split(/\s+/).every(tok => hay.includes(tok));
+}
+
 function renderTable() {
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const rawQ = document.getElementById("searchInput").value.trim();
   const tbody = document.getElementById("catalogBody");
   const notFoundBox = document.getElementById("notFoundBox");
 
   const filtered = BEARINGS.filter(item => {
     const matchCat = activeCat === "ALL" || item.c === activeCat;
-    const matchQ = !q || item.m.toLowerCase().includes(q);
-    return matchCat && matchQ;
+    return matchCat && matchesQuery(item, rawQ);
   });
 
   if (filtered.length === 0) {
     tbody.innerHTML = "";
+    document.getElementById("resultMeta").textContent = "0 matches";
     notFoundBox.style.display = "block";
-    document.getElementById("missingModelText").textContent = document.getElementById("searchInput").value.trim();
+    document.getElementById("missingModelText").textContent = rawQ;
     document.getElementById("directContactReveal").style.display = "none";
-    const msg = encodeURIComponent(`Hi YesBearing, I'm looking for bearing model: ${document.getElementById("searchInput").value.trim()}. Could you please check availability and price?`);
+    const msg = encodeURIComponent(`Hi YesBearing, I'm looking for bearing / dimensions: ${rawQ}. Could you check availability, cross-reference, and price?`);
     document.getElementById("missingWaLink").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
-    document.getElementById("missingEmailLink").href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Bearing Inquiry: " + document.getElementById("searchInput").value.trim())}&body=${msg}`;
+    document.getElementById("missingEmailLink").href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Bearing Inquiry: " + rawQ)}&body=${msg}`;
     return;
   }
 
   notFoundBox.style.display = "none";
-
-  // Limit initial display to 25 rows when search is empty to keep page clean & fast
-  const displayList = q ? filtered : filtered.slice(0, 25);
+  const displayList = rawQ ? filtered : filtered.slice(0, 30);
+  document.getElementById("resultMeta").textContent = `Showing ${displayList.length} of ${filtered.length} matched records (${unitMode})`;
 
   tbody.innerHTML = displayList.map((item, idx) => {
-    const typeLabel = item.c === "DGBB" ? "Deep Groove Ball" : "Tapered Roller";
-    const ctnText = item.q !== null ? `${item.q} pcs` : `<span class="na-tag">On Request</span>`;
-    const wtText = item.w !== null ? `${item.w} kg` : `<span class="na-tag">On Request</span>`;
+    const defaultQty = item.q || 100;
+    const priceHtml = item.p !== null ? `$${item.p.toFixed(2)}` : `<span class="na-tag">On Request</span>`;
+    const ctnHtml = item.q !== null ? `${item.q}` : `<span class="na-tag">On Request</span>`;
+    const prevHtml = item.p !== null ? `$${(defaultQty * item.p).toFixed(2)}` : `<span class="na-tag">RFQ</span>`;
+    const stockBadge = item.stock ? "" : `<span class="ref-pill">Catalog</span>`;
+
     return `
       <tr>
-        <td><strong>${item.m}</strong></td>
-        <td>${typeLabel}</td>
-        <td class="price-cell">$${item.p.toFixed(2)}</td>
-        <td>${ctnText}</td>
-        <td>${wtText}</td>
-        <td><input type="number" min="1" value="${item.q || 100}" class="qty-input" id="qty-${idx}" oninput="updateRowPreview(${idx}, ${item.p}, ${item.w})" /></td>
-        <td id="prev-${idx}" style="font-weight:700; color:#0f2a4a;">$${((item.q || 100) * item.p).toFixed(2)}</td>
-        <td><button class="btn btn-primary" style="padding:6px 12px; font-size:0.84rem;" onclick="addToCart('${item.m}', ${idx})">+ Add</button></td>
+        <td><strong>${item.m}</strong>${stockBadge}<br/><span style="font-size:0.78rem; color:#64748b;">${item.label}</span></td>
+        <td class="dim-text">${fmtDims(item)}</td>
+        <td><span class="eq-text">${item.eq || "—"}</span></td>
+        <td class="price-cell">${priceHtml}</td>
+        <td>${ctnHtml}</td>
+        <td class="dim-text">${fmtWeight(item.w)}</td>
+        <td><input type="number" min="1" value="${defaultQty}" class="qty-input" id="qty-${idx}" oninput="updateRowPreview(${idx}, ${item.p})" /></td>
+        <td id="prev-${idx}" style="font-weight:700; color:#0f2a4a;">${prevHtml}</td>
+        <td>
+          <div class="row-actions">
+            <button class="btn btn-primary btn-sm" onclick="addToCart('${item.m.replace(/'/g, "\\'")}', ${idx})">+ Add</button>
+            <button class="btn btn-outline btn-sm" onclick="downloadSpecPDF('${item.m.replace(/'/g, "\\'")}')">PDF Spec</button>
+          </div>
+        </td>
       </tr>
     `;
   }).join("");
-
-  if (!q && filtered.length > 25) {
-    tbody.innerHTML += `<tr><td colspan="8" style="text-align:center; color:#64748b; padding:12px;">Showing top 25 of ${filtered.length} models. Use the search box above to find any specific model instantly.</td></tr>`;
-  }
 }
 
-function updateRowPreview(idx, price, weight) {
-  const qty = Math.max(1, parseInt(document.getElementById(`qty-${idx}`).value) || 0);
+function updateRowPreview(idx, price) {
   const el = document.getElementById(`prev-${idx}`);
+  if (price === null || price === undefined) { el.innerHTML = `<span class="na-tag">RFQ</span>`; return; }
+  const qty = Math.max(1, parseInt(document.getElementById(`qty-${idx}`).value) || 0);
   el.textContent = `$${(qty * price).toFixed(2)}`;
 }
 
@@ -748,72 +829,114 @@ function toggleDirectContact(show) {
 }
 
 function addToCart(model, idx) {
-  const qtyInput = document.getElementById(`qty-${idx}`);
-  const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+  const qty = Math.max(1, parseInt(document.getElementById(`qty-${idx}`).value) || 1);
   const item = BEARINGS.find(b => b.m === model);
   if (!item) return;
-
   const existing = cart.find(c => c.m === model);
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    cart.push({ ...item, qty });
-  }
+  if (existing) existing.qty += qty;
+  else cart.push({ ...item, qty });
   renderCart();
 }
 
-function removeFromCart(i) {
-  cart.splice(i, 1);
-  renderCart();
-}
-
-function clearCart() {
-  cart = [];
-  renderCart();
-}
+function removeFromCart(i) { cart.splice(i, 1); renderCart(); }
+function clearCart() { cart = []; renderCart(); }
 
 function renderCart() {
   const tbody = document.getElementById("rfqBody");
   document.getElementById("cartCount").textContent = cart.length;
-
   if (cart.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b; padding:20px;">No items added yet. Enter a quantity above and click "+ Add".</td></tr>`;
     document.getElementById("sumQty").textContent = "0 pcs";
     document.getElementById("sumPrice").textContent = "$0.00";
-    document.getElementById("sumWeight").textContent = "0.00 kg";
+    document.getElementById("sumWeight").textContent = unitMode === "inch" ? "0.000 lb" : "0.00 kg";
     document.getElementById("sumCartons").textContent = "0 ctns";
     return;
   }
 
-  let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0, hasMissingW = false, hasMissingQ = false;
-
+  let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0, hasMissingP = false, hasMissingW = false, hasMissingQ = false;
   tbody.innerHTML = cart.map((item, i) => {
-    const subP = item.qty * item.p;
+    const subP = item.p !== null ? item.qty * item.p : null;
     const subW = item.w !== null ? item.qty * item.w : null;
     const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
-
     totalQty += item.qty;
-    totalPrice += subP;
+    if (subP !== null) totalPrice += subP; else hasMissingP = true;
     if (subW !== null) totalWeight += subW; else hasMissingW = true;
     if (subC !== null) totalCartons += subC; else hasMissingQ = true;
-
     return `
       <tr>
         <td><strong>${item.m}</strong></td>
-        <td>$${item.p.toFixed(2)}</td>
+        <td>${item.p !== null ? "$" + item.p.toFixed(2) : `<span class="na-tag">On Request</span>`}</td>
         <td>${item.qty}</td>
-        <td><strong>$${subP.toFixed(2)}</strong></td>
-        <td>${subW !== null ? subW.toFixed(2) + " kg" : `<span class="na-tag">N/A</span>`}</td>
+        <td>${subP !== null ? "<strong>$" + subP.toFixed(2) + "</strong>" : `<span class="na-tag">RFQ</span>`}</td>
+        <td>${subW !== null ? fmtWeight(Number(subW.toFixed(3))) : `<span class="na-tag">N/A</span>`}</td>
         <td>${subC !== null ? subC + " ctns" : `<span class="na-tag">N/A</span>`}</td>
-        <td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="removeFromCart(${i})">Remove</button></td>
+        <td><button class="btn btn-danger btn-sm" onclick="removeFromCart(${i})">Remove</button></td>
       </tr>
     `;
   }).join("");
 
   document.getElementById("sumQty").textContent = `${totalQty} pcs`;
-  document.getElementById("sumPrice").textContent = `$${totalPrice.toFixed(2)}`;
-  document.getElementById("sumWeight").textContent = `${totalWeight.toFixed(2)} kg${hasMissingW ? "+" : ""}`;
+  document.getElementById("sumPrice").textContent = `$${totalPrice.toFixed(2)}${hasMissingP ? "+" : ""}`;
+  document.getElementById("sumWeight").textContent = unitMode === "inch"
+    ? `${(totalWeight * 2.20462).toFixed(3)} lb${hasMissingW ? "+" : ""}`
+    : `${totalWeight.toFixed(2)} kg${hasMissingW ? "+" : ""}`;
   document.getElementById("sumCartons").textContent = `${totalCartons} ctns${hasMissingQ ? "+" : ""}`;
+}
+
+function addWatermark(doc) {
+  doc.saveGraphicsState();
+  doc.setTextColor(218, 225, 234);
+  doc.setFontSize(20);
+  for (let y = 60; y <= 260; y += 65) {
+    doc.text(`${SITE_DOMAIN}  |  ${CONTACT_EMAIL}`, 28, y, { angle: 28 });
+  }
+  doc.restoreGraphicsState();
+}
+
+function downloadSpecPDF(model) {
+  const item = BEARINGS.find(b => b.m === model);
+  if (!item) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  addWatermark(doc);
+
+  doc.setTextColor(15, 42, 74);
+  doc.setFontSize(18);
+  doc.text("YESBEARING.COM - BEARING SPEC SHEET", 14, 20);
+  doc.setFontSize(10);
+  doc.setTextColor(80, 80, 80);
+  doc.text(`https://${SITE_DOMAIN}  |  ${CONTACT_EMAIL}  |  WhatsApp: +${WA_NUMBER}`, 14, 27);
+  doc.line(14, 32, 196, 32);
+
+  let y = 46;
+  const rows = [
+    ["Model", item.m],
+    ["Category", `${item.label} (${item.stock ? "Stock Sheet" : "Catalog Reference"})`],
+    ["ISO Dimensions (d x D x B)", item.d != null ? `${item.d} x ${item.D} x ${item.B} mm (${(item.d/25.4).toFixed(3)} x ${(item.D/25.4).toFixed(3)} x ${(item.B/25.4).toFixed(3)} in)` : "On Request"],
+    ["Cross-Reference / Notes", item.eq || "On Request"],
+    ["Reference Unit Price", item.p !== null ? `$${item.p.toFixed(2)} USD` : "On Request"],
+    ["Carton Pack", item.q !== null ? `${item.q} pcs / carton` : "On Request"],
+    ["Est. Net Weight / Pc", item.w !== null ? `${item.w} kg (${(item.w*2.20462).toFixed(3)} lb)` : "On Request"]
+  ];
+  doc.setFontSize(11);
+  rows.forEach(([k, v]) => {
+    doc.setTextColor(15, 42, 74);
+    doc.text(`${k}:`, 14, y);
+    doc.setTextColor(30, 41, 59);
+    const wrapped = doc.splitTextToSize(String(v), 120);
+    doc.text(wrapped, 74, y);
+    y += Math.max(10, wrapped.length * 6 + 3);
+  });
+
+  y += 8;
+  doc.setFontSize(9);
+  doc.setTextColor(100, 116, 139);
+  const note = doc.splitTextToSize(
+    `Shipping & Weight Note: Provide a China warehouse/forwarder address for local delivery, or contact us for air/express freight estimates. Listed weights are estimated net weights only (excluding cartons & packing materials). Reference quote from ${SITE_DOMAIN} (${CONTACT_EMAIL}).`,
+    182
+  );
+  doc.text(note, 14, y);
+  doc.save(`yesbearing-spec-${item.m.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`);
 }
 
 function buildTextSummary() {
@@ -825,19 +948,19 @@ function buildTextSummary() {
   ];
   let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0;
   cart.forEach(item => {
-    const subP = item.qty * item.p;
+    const subP = item.p !== null ? item.qty * item.p : null;
     const subW = item.w !== null ? item.qty * item.w : null;
     const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
     totalQty += item.qty;
-    totalPrice += subP;
+    if (subP !== null) totalPrice += subP;
     if (subW !== null) totalWeight += subW;
     if (subC !== null) totalCartons += subC;
-    lines.push(`${item.m} | Qty: ${item.qty} | Unit: $${item.p.toFixed(2)} | Subtotal: $${subP.toFixed(2)} | Wt: ${subW !== null ? subW.toFixed(2)+"kg" : "N/A"} | Ctns: ${subC !== null ? subC : "N/A"}`);
+    lines.push(`${item.m} | Qty: ${item.qty} | Unit: ${item.p !== null ? "$"+item.p.toFixed(2) : "On Request"} | Subtotal: ${subP !== null ? "$"+subP.toFixed(2) : "RFQ"} | NetWt: ${subW !== null ? subW.toFixed(2)+"kg" : "N/A"} | Ctns: ${subC ?? "N/A"}`);
   });
   lines.push(`------------------------------------------------------------`);
-  lines.push(`TOTAL: ${totalQty} pcs | Est. Amount: $${totalPrice.toFixed(2)} USD | Est. Weight: ${totalWeight.toFixed(2)} kg | Est. Cartons: ${totalCartons}`);
-  lines.push(`Note: Provide your China warehouse/forwarder address for local delivery, or contact us for international express/air freight estimates.`);
-  lines.push(`Source: ${SITE_DOMAIN} | ${CONTACT_EMAIL}`);
+  lines.push(`TOTAL: ${totalQty} pcs | Est. Amount: $${totalPrice.toFixed(2)} USD | Est. Net Weight: ${totalWeight.toFixed(2)} kg | Est. Cartons: ${totalCartons}`);
+  lines.push(`Shipping: Provide China warehouse/forwarder address for local delivery; contact us for express/air freight estimates.`);
+  lines.push(`Weight Note: Estimated net bearing weights only (excluding cartons & packing materials). Source: ${SITE_DOMAIN} | ${CONTACT_EMAIL}`);
   return lines.join("\n");
 }
 
@@ -850,96 +973,79 @@ function downloadTXT() {
   a.click();
 }
 
-function downloadPDF() {
+function downloadRFQPDF() {
   if (cart.length === 0) return alert("Please add at least one bearing model first.");
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
+  addWatermark(doc);
 
-  // Diagonal Watermark across the page
-  doc.saveGraphicsState();
-  doc.setTextColor(215, 222, 232);
-  doc.setFontSize(22);
-  for (let y = 60; y <= 260; y += 65) {
-    doc.text(`${SITE_DOMAIN}  |  ${CONTACT_EMAIL}`, 30, y, { angle: 28 });
-  }
-  doc.restoreGraphicsState();
-
-  // Header
   doc.setTextColor(15, 42, 74);
   doc.setFontSize(18);
   doc.text("YESBEARING.COM - QUOTE ESTIMATE", 14, 20);
-  doc.setFontSize(10);
+  doc.setFontSize(9.5);
   doc.setTextColor(80, 80, 80);
   doc.text(`Website: https://${SITE_DOMAIN}  |  Email: ${CONTACT_EMAIL}  |  WhatsApp: +${WA_NUMBER}`, 14, 27);
   doc.text(`Date: ${new Date().toISOString().slice(0, 10)}`, 14, 33);
 
-  // Table Header
   let y = 45;
   doc.setFontSize(9.5);
   doc.setTextColor(15, 42, 74);
   doc.text("Model", 14, y);
-  doc.text("Unit ($)", 75, y);
-  doc.text("Qty", 98, y);
-  doc.text("Subtotal ($)", 118, y);
-  doc.text("Weight (kg)", 148, y);
+  doc.text("Unit ($)", 76, y);
+  doc.text("Qty", 100, y);
+  doc.text("Subtotal ($)", 120, y);
+  doc.text("Net Wt (kg)", 150, y);
   doc.text("Est. Ctns", 178, y);
   doc.line(14, y + 2, 196, y + 2);
   y += 9;
 
   doc.setTextColor(30, 41, 59);
   let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0;
-
   cart.forEach(item => {
-    if (y > 265) { doc.addPage(); y = 25; }
-    const subP = item.qty * item.p;
+    if (y > 255) { doc.addPage(); addWatermark(doc); y = 25; }
+    const subP = item.p !== null ? item.qty * item.p : null;
     const subW = item.w !== null ? item.qty * item.w : null;
     const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
     totalQty += item.qty;
-    totalPrice += subP;
+    if (subP !== null) totalPrice += subP;
     if (subW !== null) totalWeight += subW;
     if (subC !== null) totalCartons += subC;
-
     doc.text(String(item.m), 14, y);
-    doc.text(`$${item.p.toFixed(2)}`, 75, y);
-    doc.text(String(item.qty), 98, y);
-    doc.text(`$${subP.toFixed(2)}`, 118, y);
-    doc.text(subW !== null ? subW.toFixed(2) : "N/A", 148, y);
+    doc.text(item.p !== null ? `$${item.p.toFixed(2)}` : "On Req", 76, y);
+    doc.text(String(item.qty), 100, y);
+    doc.text(subP !== null ? `$${subP.toFixed(2)}` : "RFQ", 120, y);
+    doc.text(subW !== null ? subW.toFixed(2) : "N/A", 150, y);
     doc.text(subC !== null ? String(subC) : "N/A", 178, y);
     y += 8;
   });
 
   doc.line(14, y, 196, y);
   y += 8;
-  doc.setFontSize(10.5);
+  doc.setFontSize(10);
   doc.setTextColor(15, 42, 74);
-  doc.text(`TOTAL: ${totalQty} pcs   |   Est. Amount: $${totalPrice.toFixed(2)} USD   |   Est. Weight: ${totalWeight.toFixed(2)} kg   |   Est. Cartons: ${totalCartons}`, 14, y);
+  doc.text(`TOTAL: ${totalQty} pcs | Est. Amount: $${totalPrice.toFixed(2)} USD | Est. Net Wt: ${totalWeight.toFixed(2)} kg | Est. Cartons: ${totalCartons}`, 14, y);
 
-  y += 12;
+  y += 11;
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
-  doc.text("Shipping: Provide your China warehouse or freight forwarder address for local delivery.", 14, y);
-doc.text("Contact us for international express/air freight estimates.", 14, y + 5);
-doc.text("Weight Note: Listed weights are estimated net weights only (excluding cartons & packing materials).", 14, y + 11);
-doc.text("For reference only; actual gross shipping weight will be confirmed before dispatch.", 14, y + 16);
-doc.text(`Disclaimer: Reference quote from ${SITE_DOMAIN}. Contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER}.`, 14, y + 22);
-
+  const footerLines = doc.splitTextToSize(
+    `Shipping: Provide your China warehouse or freight forwarder address for local delivery; contact us for international express/air freight estimates. Weight Note: Listed weights are estimated net weights only (excluding cartons & packing materials). Reference quote from ${SITE_DOMAIN}; contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER} to confirm stock & final price.`,
+    182
+  );
+  doc.text(footerLines, 14, y);
   doc.save(`yesbearing-quote-${new Date().toISOString().slice(0,10)}.pdf`);
 }
 
 function sendRFQWhatsApp() {
   if (cart.length === 0) return alert("Please add at least one bearing model first.");
-  const msg = encodeURIComponent(buildTextSummary());
-  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildTextSummary())}`, "_blank");
 }
 
 function sendRFQEmail() {
   if (cart.length === 0) return alert("Please add at least one bearing model first.");
-  const subject = encodeURIComponent(`Bearing RFQ Estimate - yesbearing.com`);
-  const body = encodeURIComponent(buildTextSummary());
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Bearing RFQ Estimate - yesbearing.com")}&body=${encodeURIComponent(buildTextSummary())}`;
 }
 
-// Init
 renderTable();
 </script>
 </body>
