@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YesBearing | Bearing Stock, Dimensions, Cross-Reference & Instant Quote</title>
-  <meta name="description" content="Search bearings by model, SKF/NSK/FAG cross-reference, or dimensions (mm/inch). Instant net weight & price estimator, RFQ list, and watermarked PDF specs." />
+  <meta name="description" content="Search bearings by model, SKF/NSK/FAG/NTN cross-reference, or dimensions (mm/inch). Instant net weight & price estimator, RFQ list, and watermarked PDF specs." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
@@ -247,7 +247,7 @@
       <a href="#catalog">Search & Calculator</a>
       <a href="#rfq">RFQ List <span id="cartCount" class="badge">0</span></a>
       <a href="#shipping" class="hide-sm">Shipping</a>
-      <a href="#verification" class="hide-sm">Yandian Verification</a>
+      <a href="#verification" class="hide-sm">Verification & Proof</a>
     </nav>
   </div>
 </header>
@@ -286,7 +286,7 @@
     <div class="section-head">
       <div>
         <div class="section-title">Dimension, Cross-Reference & Quote Calculator</div>
-        <div class="section-sub">Stock DGBB & TRB show reference USD pricing; extended catalog series show <strong>On Request</strong> for live factory quotes.</div>
+        <div class="section-sub">Default view prioritizes priced stock DGBB & TRB; switch tabs or search to inspect extended catalog series (<strong>On Request</strong>).</div>
       </div>
       <div class="section-sub" id="resultMeta"></div>
     </div>
@@ -396,19 +396,23 @@
       </div>
 
       <div class="card" id="verification">
-        <div class="section-title">Yandian Supplier Verification</div>
-        <p class="section-sub" style="margin-bottom:10px;">Independent on-site checks in Yandian before payment.</p>
+        <div class="section-title">Yandian Verification & Dispatch Proof</div>
+        <p class="section-sub" style="margin-bottom:10px;">Independent on-site checks and order-specific packing proof before payment.</p>
         <div class="tier" style="margin-bottom:10px;">
           <h4>Basic Supplier Check — <span style="color:var(--accent);">$49 / visit</span></h4>
           <p>Shopfront & business license verification + one-take warehouse video to confirm real physical stock.</p>
         </div>
-        <div class="tier">
+        <div class="tier" style="margin-bottom:10px;">
           <h4>Pre-Shipment Inspection — <span style="color:var(--accent);">$89 / visit</span></h4>
           <p>Caliper dimension check, appearance/rust-oil/packaging review, carton count + dated video report.</p>
         </div>
+        <div class="tier" style="margin-bottom:10px; background:#fff;">
+          <h4>Dispatch & Packing Proof — <span style="color:var(--accent);">Video / Photo</span></h4>
+          <p>Order-specific packing photos, carton marking checks, and pre-dispatch walk-through clips available upon request.</p>
+        </div>
         <div class="actions-row" style="margin-top:12px;">
-          <a href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank" class="btn btn-wa">Book Verification on WhatsApp</a>
-          <a href="mailto:pusco.jasper@gmail.com?subject=Yandian%20Verification%20Inquiry" class="btn btn-outline">Email Us</a>
+          <a href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank" class="btn btn-wa">Book Verification / Proof on WhatsApp</a>
+          <a href="mailto:pusco.jasper@gmail.com?subject=Yandian%20Verification%20%26%20Dispatch%20Proof" class="btn btn-outline">Email Us</a>
         </div>
       </div>
     </div>
@@ -431,10 +435,8 @@ const WA_NUMBER = "8613823231532";
 const CONTACT_EMAIL = "pusco.jasper@gmail.com";
 const SITE_DOMAIN = "yesbearing.com";
 
-// Schema: m=model, c=category, label=type, d/D/B=ISO mm dimensions, eq=cross-ref/keywords,
-// seal/mat=spec note, p=USD price (null=On Request), q=pcs/carton, w=est. net kg/pc, stock=boolean
 const BEARINGS = [
-  // Deep Groove Ball Bearings - 6000 (ISO boundary dims + stock prices)
+  // Deep Groove Ball Bearings - 6000
   { m:"6000", c:"DGBB", label:"Deep Groove Ball", d:10, D:26, B:8, eq:"SKF 6000-2Z/2RSH NSK 6000VV FAG 6000-2RSR GCr15 CN", p:0.32, q:300, w:0.0221, stock:true },
   { m:"6001", c:"DGBB", label:"Deep Groove Ball", d:12, D:28, B:8, eq:"SKF 6001-2RSH NSK 6001DDU FAG 6001-2RSR GCr15 CN", p:0.37, q:300, w:0.024, stock:true },
   { m:"6002", c:"DGBB", label:"Deep Groove Ball", d:15, D:32, B:9, eq:"SKF 6002-2RSH NSK 6002DDU FAG 6002-2RSR GCr15 CN", p:0.42, q:300, w:0.029, stock:true },
@@ -673,33 +675,21 @@ const BEARINGS = [
   { m:"7819", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:9, q:null, w:null, stock:true },
   { m:"7821", c:"TRB", label:"Tapered Roller (Ref)", d:null, D:null, B:null, eq:"Price sheet reference only", p:11.6, q:null, w:null, stock:true },
 
-  // Extended Catalog: Pillow Block / UC / Block Bearing
+  // Extended Catalog
   { m:"UC205", c:"MOUNTED", label:"UC Insert Bearing", d:25, D:52, B:34.1, eq:"FY 25 TF / SKF YAR 205-2F / pillow bearing / block bearing", p:null, q:null, w:0.18, stock:false },
   { m:"UCP205", c:"MOUNTED", label:"Pillow Block Bearing", d:25, D:null, B:null, eq:"SY 25 TF / SKF SY 25 TF / pillow block / block bearing", p:null, q:null, w:0.82, stock:false },
   { m:"UCP206", c:"MOUNTED", label:"Pillow Block Bearing", d:30, D:null, B:null, eq:"SY 30 TF / SKF SY 30 TF / pillow block / uc bearing", p:null, q:null, w:1.15, stock:false },
   { m:"UCF205", c:"MOUNTED", label:"4-Bolt Flange Block", d:25, D:null, B:null, eq:"FY 25 FM / SKF FY 25 TF / flange bearing", p:null, q:null, w:0.89, stock:false },
-
-  // Extended Catalog: Angular Contact Ball Bearings
   { m:"7205B", c:"ACBB", label:"Angular Contact", d:25, D:52, B:15, eq:"SKF 7205 BECBM / NSK 7205B / FAG B7205-C-T-P4S", p:null, q:null, w:0.13, stock:false },
   { m:"7306B", c:"ACBB", label:"Angular Contact", d:30, D:72, B:19, eq:"SKF 7306 BECBM / NSK 7306B / FAG 7306B", p:null, q:null, w:0.35, stock:false },
-
-  // Extended Catalog: Needle Roller Bearings
   { m:"HK2520", c:"NEEDLE", label:"Needle Roller Cup", d:25, D:32, B:20, eq:"SKF HK 2520 / INA HK2520 / NTN HMK2520", p:null, q:null, w:0.032, stock:false },
   { m:"RNA4905", c:"NEEDLE", label:"Machined Needle", d:30, D:42, B:17, eq:"INA RNA4905 / SKF RNA 4905", p:null, q:null, w:0.068, stock:false },
-
-  // Extended Catalog: Cylindrical Roller Bearings
   { m:"NU205", c:"CYL", label:"Cylindrical Roller", d:25, D:52, B:15, eq:"SKF NU 205 ECP / NSK NU205EM / FAG NU205-E-XL", p:null, q:null, w:0.14, stock:false },
   { m:"NJ306", c:"CYL", label:"Cylindrical Roller", d:30, D:72, B:19, eq:"SKF NJ 306 ECP / NSK NJ306EM / FAG NJ306-E-XL", p:null, q:null, w:0.38, stock:false },
-
-  // Extended Catalog: Self-Aligning Ball Bearings
   { m:"1205", c:"SELF", label:"Self-Aligning Ball", d:25, D:52, B:15, eq:"SKF 1205 EKTN9 / NSK 1205 / FAG 1205-TVH", p:null, q:null, w:0.14, stock:false },
   { m:"2206", c:"SELF", label:"Self-Aligning Ball", d:30, D:62, B:20, eq:"SKF 2206 E-2RS1TN9 / NSK 2206 / FAG 2206", p:null, q:null, w:0.26, stock:false },
-
-  // Extended Catalog: Wheel Hub Bearings
   { m:"DAC35680037", c:"HUB", label:"Wheel Hub Bearing", d:35, D:68, B:37, eq:"wheel hub / 35x68x37 / automotive hub", p:null, q:null, w:0.56, stock:false },
   { m:"BAH0036", c:"HUB", label:"Wheel Hub Bearing", d:39, D:72, B:37, eq:"SKF BAH-0036 / wheel hub bearing", p:null, q:null, w:0.62, stock:false },
-
-  // Extended Catalog: Agricultural, Linear Slide Blocks, Clutch, Thrust
   { m:"GW208PPB8", c:"AGRI", label:"Agricultural Bearing", d:null, D:null, B:null, eq:"agricultural machinery / disc harrow / DS208TT5", p:null, q:null, w:0.52, stock:false },
   { m:"LM12UU", c:"AGRI", label:"Linear Bearing", d:12, D:21, B:30, eq:"slide blocks and linear bearings / LM12 / linear motion", p:null, q:null, w:0.042, stock:false },
   { m:"RCT32SA", c:"AGRI", label:"Clutch Release Bearing", d:32, D:null, B:null, eq:"clutch bearings / NSK 50TKZ3204 / release bearing", p:null, q:null, w:0.18, stock:false },
@@ -749,8 +739,7 @@ function matchesQuery(item, rawQuery) {
   const nums = q.match(/\d+(?:\.\d+)?/g);
   if (nums && nums.length >= 2 && /[x*×/=\s]|d=|id|od/i.test(q)) {
     const targets = [item.d, item.D, item.B].map(v => (v == null ? "" : String(v)));
-    const allMatch = nums.every(n => targets.includes(n));
-    if (allMatch) return true;
+    if (nums.every(n => targets.includes(n))) return true;
   }
   const hay = `${item.m} ${item.label} ${item.eq || ""} ${item.d || ""}x${item.D || ""}x${item.B || ""}`.toLowerCase();
   return q.split(/\s+/).every(tok => hay.includes(tok));
@@ -779,7 +768,11 @@ function renderTable() {
   }
 
   notFoundBox.style.display = "none";
-  const displayList = rawQ ? filtered : filtered.slice(0, 30);
+  const stockFirst = [...filtered].sort((a, b) => Number(b.stock) - Number(a.stock));
+  const displayList = rawQ
+    ? stockFirst.slice(0, 40)
+    : (activeCat === "ALL" ? stockFirst.filter(x => x.stock).slice(0, 25) : stockFirst.slice(0, 30));
+
   document.getElementById("resultMeta").textContent = `Showing ${displayList.length} of ${filtered.length} matched records (${unitMode})`;
 
   tbody.innerHTML = displayList.map((item, idx) => {
@@ -932,7 +925,7 @@ function downloadSpecPDF(model) {
   doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
   const note = doc.splitTextToSize(
-    `Shipping & Weight Note: Provide a China warehouse/forwarder address for local delivery, or contact us for air/express freight estimates. Listed weights are estimated net weights only (excluding cartons & packing materials). Reference quote from ${SITE_DOMAIN} (${CONTACT_EMAIL}).`,
+    `Shipping & Weight Note: Provide a China warehouse/forwarder address for local delivery, or contact us for air/express freight estimates. Listed weights are estimated net weights only (excluding cartons & packing materials). Optional Add-ons: Pre-shipment packing video / Yandian supplier verification ($49 / $89). Source: ${SITE_DOMAIN} (${CONTACT_EMAIL}).`,
     182
   );
   doc.text(note, 14, y);
@@ -961,6 +954,7 @@ function buildTextSummary() {
   lines.push(`TOTAL: ${totalQty} pcs | Est. Amount: $${totalPrice.toFixed(2)} USD | Est. Net Weight: ${totalWeight.toFixed(2)} kg | Est. Cartons: ${totalCartons}`);
   lines.push(`Shipping: Provide China warehouse/forwarder address for local delivery; contact us for express/air freight estimates.`);
   lines.push(`Weight Note: Estimated net bearing weights only (excluding cartons & packing materials). Source: ${SITE_DOMAIN} | ${CONTACT_EMAIL}`);
+  lines.push(`Optional Add-ons: Pre-shipment packing video / Yandian supplier verification ($49 / $89) available on request.`);
   return lines.join("\n");
 }
 
@@ -1029,7 +1023,7 @@ function downloadRFQPDF() {
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
   const footerLines = doc.splitTextToSize(
-    `Shipping: Provide your China warehouse or freight forwarder address for local delivery; contact us for international express/air freight estimates. Weight Note: Listed weights are estimated net weights only (excluding cartons & packing materials). Reference quote from ${SITE_DOMAIN}; contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER} to confirm stock & final price.`,
+    `Shipping: Provide your China warehouse or freight forwarder address for local delivery; contact us for international express/air freight estimates. Weight Note: Listed weights are estimated net weights only (excluding cartons & packing materials). Optional Add-ons: Pre-shipment packing video / Yandian supplier verification ($49 / $89). Reference quote from ${SITE_DOMAIN}; contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER}.`,
     182
   );
   doc.text(footerLines, 14, y);
