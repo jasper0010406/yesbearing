@@ -250,7 +250,7 @@
 <section class="hero">
   <div class="container">
     <h1>Bearing Stock & Instant Quote Estimator</h1>
-    <p>Search deep groove ball bearings and tapered roller bearings. Enter your quantity to instantly calculate total price (USD), gross weight (kg), and estimated cartons — no chat required.</p>
+    <p>Search deep groove ball bearings and tapered roller bearings. Enter your quantity to instantly calculate total price (USD), est. net weight (kg), and estimated cartons — no chat required.</p>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search model (e.g., 6205, 30205, 7205, 32210)..." autocomplete="off" />
       <button class="btn btn-primary" onclick="renderTable()">Search</button>
@@ -344,7 +344,7 @@
           <div class="stat-value" id="sumPrice">$0.00</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Est. Gross Weight</div>
+          <div class="stat-label">Est. Net Weight</div>
           <div class="stat-value" id="sumWeight">0.00 kg</div>
         </div>
         <div class="stat-box">
@@ -371,7 +371,8 @@
         <p class="section-sub" style="margin-bottom:10px;">Simple, flexible logistics from Yandian, China:</p>
         <ul style="padding-left:18px; font-size:0.94rem; color:#334155;">
           <li style="margin-bottom:8px;"><strong>China Warehouse / Forwarder (Recommended):</strong> Provide your China warehouse or freight forwarder address, and we will arrange local delivery directly to them.</li>
-          <li><strong>International Express / Air Freight:</strong> Need an international shipping estimate via DHL/FedEx or air freight? Contact us via Email or WhatsApp with your order list and destination for a quick quote.</li>
+          <li style="margin-bottom:8px;"><strong>International Express / Air Freight:</strong> Need an international shipping estimate via DHL/FedEx or air freight? Contact us via Email or WhatsApp with your order list and destination for a quick quote.</li>
+          <li><strong>Weight Note (Reference Only):</strong> Listed weights are estimated net weights of the bearings only (excluding cartons, pallets, and packing materials). Actual shipping weight will be confirmed before shipment.</li>
         </ul>
       </div>
 
@@ -916,8 +917,11 @@ function downloadPDF() {
   y += 12;
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
-  doc.text("Shipping: Provide your China warehouse or freight forwarder address for local delivery. Contact us for international express/air freight estimates.", 14, y);
-  doc.text(`Disclaimer: Reference quote generated on ${SITE_DOMAIN}. Contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER} to confirm stock & final price.`, 14, y + 6);
+  doc.text("Shipping: Provide your China warehouse or freight forwarder address for local delivery.", 14, y);
+doc.text("Contact us for international express/air freight estimates.", 14, y + 5);
+doc.text("Weight Note: Listed weights are estimated net weights only (excluding cartons & packing materials).", 14, y + 11);
+doc.text("For reference only; actual gross shipping weight will be confirmed before dispatch.", 14, y + 16);
+doc.text(`Disclaimer: Reference quote from ${SITE_DOMAIN}. Contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER}.`, 14, y + 22);
 
   doc.save(`yesbearing-quote-${new Date().toISOString().slice(0,10)}.pdf`);
 }
