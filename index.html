@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YesBearing | Bearing Stock, Dimensions & Instant Quote Estimator</title>
+  <meta name="description" content="Instant factory-direct bearing price, weight, and carton estimator for deep groove ball bearings and tapered roller bearings from Yandian, China." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f2a4a;
+      --primary-light: #1b4375;
+      --accent: #0ea5e9;
+      --wa: #16a34a;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+      gap: 12px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
+    .logo span { color: #38bdf8; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; align-items: center; }
+    .nav-links a:hover { color: #38bdf8; }
+    .badge {
+      background: #38bdf8;
+      color: #0f2a4a;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 40px 0 46px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 10px; font-weight: 800; }
+    .hero p { max-width: 720px; margin: 0 auto 22px; color: #dbeafe; font-size: 1rem; }
+
+    .search-box {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .tab {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tab.active { background: #fff; color: var(--primary); font-weight: 700; }
+
+    /* Cards & Layout */
+    section { padding: 30px 0; }
+    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      margin-bottom: 18px;
+    }
+
+    /* Not found Yes/No box */
+    .not-found-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .not-found-box h3 { font-size: 1.05rem; color: #92400e; margin-bottom: 10px; }
+    .yn-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .direct-contact-reveal {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #fbbf24;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; }
+    tr:hover td { background: #f8fafc; }
+    .qty-input {
+      width: 90px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .price-cell { font-weight: 700; color: var(--primary); }
+    .na-tag { color: var(--muted); font-style: italic; font-size: 0.84rem; }
+
+    /* RFQ Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-value { font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    /* Info Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .tier {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .tier h4 { color: var(--primary); margin-bottom: 4px; }
+    .tier .fee { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .tier p { font-size: 0.9rem; color: var(--muted); }
+
+    .disclaimer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.88rem;
+      margin-top: 20px;
+    }
+    footer a { color: #38bdf8; }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.45rem; }
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Yes<span>Bearing</span>.com</a>
+    <nav class="nav-links">
+      <a href="#catalog">Stock & Calculator</a>
+      <a href="#rfq">RFQ List <span id="cartCount" class="badge">0</span></a>
+      <a href="#shipping" class="hide-sm">Shipping</a>
+      <a href="#verification" class="hide-sm">Yandian Verification</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Bearing Stock & Instant Quote Estimator</h1>
+    <p>Search deep groove ball bearings and tapered roller bearings. Enter your quantity to instantly calculate total price (USD), gross weight (kg), and estimated cartons — no chat required.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search model (e.g., 6205, 30205, 7205, 32210)..." autocomplete="off" />
+      <button class="btn btn-primary" onclick="renderTable()">Search</button>
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab active" data-cat="ALL">All Models</button>
+      <button class="tab" data-cat="DGBB">Deep Groove Ball (60/62/63)</button>
+      <button class="tab" data-cat="TRB">Tapered Roller (30/32/33/78)</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- Catalog & Estimator -->
+  <section id="catalog">
+    <div class="section-title">Instant Price & Weight Calculator</div>
+    <p class="section-sub">Showing live reference stock sheet (USD ex-works / local delivery). Enter quantity and click <strong>Add</strong> to build your RFQ list.</p>
+
+    <!-- Not Found Yes/No Prompt -->
+    <div id="notFoundBox" class="not-found-box">
+      <h3>Model "<span id="missingModelText"></span>" is not found in our current stock sheet.</h3>
+      <p style="font-size:0.92rem; color:#78350f;">Would you like to ask our team directly for availability and pricing?</p>
+      <div class="yn-actions">
+        <button class="btn btn-primary" onclick="toggleDirectContact(true)">Yes, Ask Supplier</button>
+        <button class="btn btn-outline" onclick="toggleDirectContact(false)">No, Continue Searching</button>
+      </div>
+      <div id="directContactReveal" class="direct-contact-reveal">
+        <p style="font-size:0.88rem; color:#78350f; margin-bottom:10px;">Send your model directly to our Yandian desk:</p>
+        <div class="yn-actions">
+          <a id="missingWaLink" href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank" class="btn btn-wa">Chat on WhatsApp (+8613823231532)</a>
+          <a id="missingEmailLink" href="mailto:pusco.jasper@gmail.com" class="btn btn-outline">Email Inquiry (pusco.jasper@gmail.com)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Type</th>
+              <th>Unit Price (USD)</th>
+              <th>Pcs / Carton</th>
+              <th>Weight / Pc (kg)</th>
+              <th>Quantity</th>
+              <th>Est. Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+      <p class="disclaimer">* Reference prices in USD for quick estimation. Final confirmed quote may vary slightly based on order volume, packaging, and current raw material cost. Fields marked <em>On Request</em> are not yet listed in our sheet.</p>
+    </div>
+  </section>
+
+  <!-- RFQ Cart -->
+  <section id="rfq">
+    <div class="section-title">Your RFQ / Order Estimate List</div>
+    <p class="section-sub">Review your selected models, total weight, and estimated cartons. Download a watermarked PDF/TXT quote or send it directly when you are satisfied with the price.</p>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Unit Price</th>
+              <th>Qty</th>
+              <th>Subtotal (USD)</th>
+              <th>Total Weight (kg)</th>
+              <th>Est. Cartons</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="rfqBody">
+            <tr><td colspan="7" style="text-align:center; color:#64748b; padding:20px;">No items added yet. Enter a quantity above and click "+ Add".</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Pieces</div>
+          <div class="stat-value" id="sumQty">0 pcs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Est. Total Amount</div>
+          <div class="stat-value" id="sumPrice">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Est. Gross Weight</div>
+          <div class="stat-value" id="sumWeight">0.00 kg</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Est. Cartons</div>
+          <div class="stat-value" id="sumCartons">0 ctns</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="downloadPDF()">Download Watermarked PDF Quote</button>
+        <button class="btn btn-outline" onclick="downloadTXT()">Download TXT Summary</button>
+        <button class="btn btn-wa" onclick="sendRFQWhatsApp()">Confirm Price on WhatsApp</button>
+        <button class="btn btn-outline" onclick="sendRFQEmail()">Send RFQ via Email</button>
+        <button class="btn btn-danger" onclick="clearCart()">Clear List</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping & Verification -->
+  <section id="shipping">
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title">Shipping & Delivery</div>
+        <p class="section-sub" style="margin-bottom:10px;">Simple, flexible logistics from Yandian, China:</p>
+        <ul style="padding-left:18px; font-size:0.94rem; color:#334155;">
+          <li style="margin-bottom:8px;"><strong>China Warehouse / Forwarder (Recommended):</strong> Provide your China warehouse or freight forwarder address, and we will arrange local delivery directly to them.</li>
+          <li><strong>International Express / Air Freight:</strong> Need an international shipping estimate via DHL/FedEx or air freight? Contact us via Email or WhatsApp with your order list and destination for a quick quote.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="verification">
+        <div class="section-title">Yandian Supplier Verification</div>
+        <p class="section-sub" style="margin-bottom:10px;">Buying from another supplier in Yandian? Get an independent on-site check before you pay.</p>
+        <div class="tier" style="margin-bottom:10px;">
+          <h4>Basic Supplier Check — <span style="color:var(--accent);">$49 / visit</span></h4>
+          <p>Shopfront & business license verification + one-take warehouse video to confirm real physical stock.</p>
+        </div>
+        <div class="tier">
+          <h4>Pre-Shipment Inspection — <span style="color:var(--accent);">$89 / visit</span></h4>
+          <p>Caliper dimension check, appearance/rust-oil/packaging review, carton count + dated video report.</p>
+        </div>
+        <div class="actions-row" style="margin-top:12px;">
+          <a href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank" class="btn btn-wa">Book Verification on WhatsApp</a>
+          <a href="mailto:pusco.jasper@gmail.com?subject=Yandian%20Verification%20Inquiry" class="btn btn-outline">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div>
+      <strong>YesBearing.com</strong> — Yandian Bearing Stock & Technical Reference<br/>
+      Email: <a href="mailto:pusco.jasper@gmail.com">pusco.jasper@gmail.com</a> |
+      WhatsApp: <a href="https://wa.me/message/3RTZX3UJDRAUL1" target="_blank">+86 138 2323 1532</a>
+    </div>
+    <div>© 2026 yesbearing.com. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const WA_NUMBER = "8613823231532";
+const WA_SHORT_URL = "https://wa.me/message/3RTZX3UJDRAUL1";
+const CONTACT_EMAIL = "pusco.jasper@gmail.com";
+const SITE_DOMAIN = "yesbearing.com";
+
+// Inventory data extracted strictly from provided sheets.
+// null represents "/" or blank cells in the source images.
+const BEARINGS = [
+  // Deep Groove Ball Bearings - 6000 Series
+  { m: "6000", c: "DGBB", p: 0.32, q: 300, w: 0.0221 },
+  { m: "6001", c: "DGBB", p: 0.37, q: 300, w: 0.024 },
+  { m: "6002", c: "DGBB", p: 0.42, q: 300, w: 0.029 },
+  { m: "6003", c: "DGBB", p: 0.46, q: 300, w: 0.0426 },
+  { m: "6004", c: "DGBB", p: 0.51, q: 300, w: 0.0708 },
+  { m: "6005", c: "DGBB", p: 0.69, q: 210, w: 0.0769 },
+  { m: "6006", c: "DGBB", p: 0.87, q: 140, w: 0.1208 },
+  { m: "6007", c: "DGBB", p: 1.15, q: 140, w: 0.1525 },
+  { m: "6008", c: "DGBB", p: 1.28, q: 90,  w: 0.1953 },
+  { m: "6009", c: "DGBB", p: 1.75, q: 90,  w: 0.24 },
+  { m: "6010", c: "DGBB", p: 1.88, q: 50,  w: 0.25 },
+  { m: "6011", c: "DGBB", p: 2.21, q: 50,  w: 0.371 },
+  { m: "6012", c: "DGBB", p: 2.91, q: 28,  w: 0.395 },
+  { m: "6013", c: "DGBB", p: 3.14, q: 28,  w: 0.427 },
+  { m: "6014", c: "DGBB", p: 3.78, q: 28,  w: 0.597 },
+  { m: "6015", c: "DGBB", p: 4.24, q: 16,  w: 0.631 },
+  { m: "6016", c: "DGBB", p: 5.10, q: 16,  w: 0.85 },
+  { m: "6017", c: "DGBB", p: 6.18, q: 16,  w: 0.896 },
+  { m: "6018", c: "DGBB", p: 7.98, q: 13,  w: 1.14 },
+  { m: "6019", c: "DGBB", p: 9.49, q: 13,  w: 1.19 },
+  { m: "6020", c: "DGBB", p: 10.35, q: 13, w: 1.22 },
+
+  // Deep Groove Ball Bearings - 6200 Series
+  { m: "6200", c: "DGBB", p: 0.37, q: 300, w: 0.0339 },
+  { m: "6201", c: "DGBB", p: 0.39, q: 300, w: 0.04 },
+  { m: "6202", c: "DGBB", p: 0.43, q: 300, w: 0.0478 },
+  { m: "6203", c: "DGBB", p: 0.53, q: 300, w: 0.066 },
+  { m: "6204", c: "DGBB", p: 0.69, q: 210, w: 0.1076 },
+  { m: "6205", c: "DGBB", p: 0.75, q: 140, w: 0.131 },
+  { m: "6206", c: "DGBB", p: 0.98, q: 140, w: 0.2016 },
+  { m: "6207", c: "DGBB", p: 1.62, q: 90,  w: 0.3 },
+  { m: "6208", c: "DGBB", p: 1.85, q: 50,  w: 0.37 },
+  { m: "6209", c: "DGBB", p: 2.28, q: 50,  w: 0.42 },
+  { m: "6210", c: "DGBB", p: 2.55, q: 50,  w: 0.4752 },
+  { m: "6211", c: "DGBB", p: 3.58, q: 28,  w: 0.63 },
+  { m: "6212", c: "DGBB", p: 3.92, q: 28,  w: 0.81 },
+  { m: "6213", c: "DGBB", p: 4.56, q: 16,  w: 0.99 },
+  { m: "6214", c: "DGBB", p: 4.88, q: 16,  w: 1.0884 },
+  { m: "6215", c: "DGBB", p: 5.32, q: 16,  w: 1.16 },
+  { m: "6216", c: "DGBB", p: 6.26, q: 13,  w: 1.43 },
+  { m: "6217", c: "DGBB", p: 7.98, q: 13,  w: 1.74 },
+  { m: "6218", c: "DGBB", p: 9.57, q: 6,   w: 2.16 },
+  { m: "6219", c: "DGBB", p: 11.94, q: 6,  w: 2.55 },
+  { m: "6220", c: "DGBB", p: 14.31, q: null, w: 3.16 },
+
+  // Deep Groove Ball Bearings - 6300 Series
+  { m: "6300", c: "DGBB", p: 0.44, q: 300, w: 0.0563 },
+  { m: "6301", c: "DGBB", p: 0.48, q: 300, w: 0.062 },
+  { m: "6302", c: "DGBB", p: 0.65, q: 210, w: 0.087 },
+  { m: "6303", c: "DGBB", p: 0.72, q: 210, w: 0.1147 },
+  { m: "6304", c: "DGBB", p: 0.94, q: 140, w: 0.1485 },
+  { m: "6305", c: "DGBB", p: 1.18, q: 90,  w: 0.2347 },
+  { m: "6306", c: "DGBB", p: 1.85, q: 90,  w: 0.3565 },
+  { m: "6307", c: "DGBB", p: 2.31, q: 50,  w: 0.4668 },
+  { m: "6308", c: "DGBB", p: 2.86, q: 50,  w: 0.65 },
+  { m: "6309", c: "DGBB", p: 3.93, q: 28,  w: 0.8439 },
+  { m: "6310", c: "DGBB", p: 4.58, q: 28,  w: 1.09 },
+  { m: "6311", c: "DGBB", p: 5.72, q: 16,  w: 1.4 },
+  { m: "6312", c: "DGBB", p: 7.28, q: 16,  w: 1.76 },
+  { m: "6313", c: "DGBB", p: 8.63, q: 13,  w: 2.05 },
+  { m: "6314", c: "DGBB", p: 9.92, q: 13,  w: 2.6 },
+  { m: "6315", c: "DGBB", p: 11.32, q: 6,  w: 2.99 },
+  { m: "6316", c: "DGBB", p: 14.34, q: 6,  w: 3.54 },
+  { m: "6317", c: "DGBB", p: 18.05, q: null, w: 4.2 },
+  { m: "6318", c: "DGBB", p: 19.77, q: null, w: 4.9 },
+  { m: "6319", c: "DGBB", p: 26.31, q: null, w: 5.65 },
+  { m: "6320", c: "DGBB", p: 32.77, q: null, w: 6.98 },
+
+  // Tapered Roller Bearings - 32200 Series
+  { m: "32204 (7504)", c: "TRB", p: 0.95, q: 140, w: 0.163 },
+  { m: "32205 (7505)", c: "TRB", p: 1.15, q: 140, w: 0.191 },
+  { m: "32206 (7506)", c: "TRB", p: 1.26, q: 90,  w: 0.28 },
+  { m: "32207 (7507)", c: "TRB", p: 1.52, q: 50,  w: 0.438 },
+  { m: "32208 (7508)", c: "TRB", p: 1.75, q: 50,  w: 0.52 },
+  { m: "32209 (7509)", c: "TRB", p: 1.81, q: 50,  w: 0.5579 },
+  { m: "32210 (7510)", c: "TRB", p: 2.09, q: 50,  w: 0.6212 },
+  { m: "32211 (7511)", c: "TRB", p: 2.52, q: 28,  w: 0.832 },
+  { m: "32212 (7512)", c: "TRB", p: 3.22, q: 28,  w: 1.13 },
+  { m: "32213 (7513)", c: "TRB", p: 3.85, q: 16,  w: 1.48 },
+  { m: "32214 (7514)", c: "TRB", p: 4.15, q: 16,  w: 1.59 },
+  { m: "32215 (7515)", c: "TRB", p: 4.55, q: 16,  w: 1.6844 },
+  { m: "32216 (7516)", c: "TRB", p: 5.23, q: 13,  w: 2.05 },
+  { m: "32217 (7517)", c: "TRB", p: 6.58, q: 6,   w: 2.6 },
+  { m: "32218 (7518)", c: "TRB", p: 7.65, q: 6,   w: 3.33 },
+  { m: "32219 (7519)", c: "TRB", p: 9.57, q: null, w: 4 },
+  { m: "32220 (7520)", c: "TRB", p: 12.00, q: null, w: 5.125 },
+  { m: "32221 (7521)", c: "TRB", p: 13.92, q: null, w: 6.05 },
+  { m: "32222 (7522)", c: "TRB", p: 16.81, q: null, w: 7.09 },
+  { m: "32224 (7524)", c: "TRB", p: 23.54, q: null, w: 9.05 },
+
+  // Tapered Roller Bearings - 32300 Series
+  { m: "32303 (7603)", c: "TRB", p: 1.15, q: 140, w: 0.173 },
+  { m: "32304 (7604)", c: "TRB", p: 1.28, q: 140, w: 0.232 },
+  { m: "32305 (7605)", c: "TRB", p: 1.69, q: 90,  w: 0.3621 },
+  { m: "32306 (7606)", c: "TRB", p: 1.99, q: 50,  w: 0.56 },
+  { m: "32307 (7607)", c: "TRB", p: 2.39, q: 28,  w: 0.746 },
+  { m: "32308 (7608)", c: "TRB", p: 2.92, q: 28,  w: 1.04 },
+  { m: "32309 (7609)", c: "TRB", p: 3.72, q: 16,  w: 1.36 },
+  { m: "32310 (7610)", c: "TRB", p: 4.55, q: 13,  w: 1.81 },
+  { m: "32311 (7611)", c: "TRB", p: 6.15, q: null, w: 2.3 },
+  { m: "32312 (7612)", c: "TRB", p: 7.15, q: null, w: 2.85 },
+  { m: "32313 (7613)", c: "TRB", p: 8.83, q: null, w: 3.46 },
+  { m: "32314 (7614)", c: "TRB", p: 10.23, q: null, w: 4.19 },
+  { m: "32315 (7615)", c: "TRB", p: 11.34, q: null, w: 5.2 },
+  { m: "32316 (7616)", c: "TRB", p: 15.34, q: null, w: 6.13 },
+  { m: "32317 (7617)", c: "TRB", p: 17.77, q: null, w: 6.85 },
+  { m: "32318 (7618)", c: "TRB", p: 21.62, q: null, w: 8.41 },
+  { m: "32319 (7619)", c: "TRB", p: 25.46, q: null, w: 9.65 },
+  { m: "32320 (7620)", c: "TRB", p: 31.23, q: null, w: 12.5 },
+  { m: "32322 (7622)", c: "TRB", p: 41.15, q: null, w: 16.4 },
+  { m: "32324 (7624)", c: "TRB", p: 46.92, q: null, w: 21.4 },
+
+  // Tapered Roller Bearings - 30300 Series
+  { m: "30302 (7302)", c: "TRB", p: 0.65, q: 300, w: 0.090 },
+  { m: "30303 (7303)", c: "TRB", p: 0.73, q: 210, w: 0.127 },
+  { m: "30304 (7304)", c: "TRB", p: 0.73, q: 210, w: 0.166 },
+  { m: "30305 (7305)", c: "TRB", p: 0.97, q: 140, w: 0.260 },
+  { m: "30306 (7306)", c: "TRB", p: 1.40, q: 90,  w: 0.383 },
+  { m: "30307 (7307)", c: "TRB", p: 1.68, q: 50,  w: 0.510 },
+  { m: "30308 (7308)", c: "TRB", p: 2.19, q: 50,  w: 0.975 },
+  { m: "30309 (7309)", c: "TRB", p: 2.69, q: 28,  w: 0.971 },
+  { m: "30310 (7310)", c: "TRB", p: 3.29, q: 28,  w: 1.250 },
+  { m: "30311 (7311)", c: "TRB", p: 4.32, q: 16,  w: 1.560 },
+  { m: "30312 (7312)", c: "TRB", p: 5.12, q: 16,  w: 1.950 },
+  { m: "30313 (7313)", c: "TRB", p: 6.35, q: 13,  w: 2.350 },
+  { m: "30314 (7314)", c: "TRB", p: 7.15, q: 6,   w: 2.930 },
+  { m: "30315 (7315)", c: "TRB", p: 8.22, q: 6,   w: 3.490 },
+  { m: "30316 (7316)", c: "TRB", p: 9.85, q: null, w: 4.100 },
+  { m: "30317 (7317)", c: "TRB", p: 10.81, q: null, w: 4.840 },
+  { m: "30318 (7318)", c: "TRB", p: 12.84, q: null, w: 5.630 },
+  { m: "30319 (7319)", c: "TRB", p: 16.68, q: null, w: 6.450 },
+  { m: "30320 (7320)", c: "TRB", p: 25.46, q: null, w: 7.950 },
+  { m: "30321 (7321)", c: "TRB", p: 31.23, q: null, w: 9.090 },
+
+  // Tapered Roller Bearings - 30200 Series
+  { m: "30202 (7202)", c: "TRB", p: 0.57, q: 300, w: 0.055 },
+  { m: "30203 (7203)", c: "TRB", p: 0.55, q: 300, w: 0.0774 },
+  { m: "30204 (7204)", c: "TRB", p: 0.59, q: 210, w: 0.124 },
+  { m: "30205 (7205)", c: "TRB", p: 0.65, q: 210, w: 0.149 },
+  { m: "30206 (7206)", c: "TRB", p: 0.86, q: 140, w: 0.228 },
+  { m: "30207 (7207)", c: "TRB", p: 1.18, q: 90,  w: 0.33 },
+  { m: "30208 (7208)", c: "TRB", p: 1.49, q: 50,  w: 0.418 },
+  { m: "30209 (7209)", c: "TRB", p: 1.61, q: 50,  w: 0.473 },
+  { m: "30210 (7210)", c: "TRB", p: 1.79, q: 50,  w: 0.536 },
+  { m: "30211 (7211)", c: "TRB", p: 2.22, q: 28,  w: 0.706 },
+  { m: "30212 (7212)", c: "TRB", p: 2.72, q: 28,  w: 0.9029 },
+  { m: "30213 (7213)", c: "TRB", p: 3.25, q: 16,  w: 1.11 },
+  { m: "30214 (7214)", c: "TRB", p: 3.65, q: 16,  w: 1.22 },
+  { m: "30215 (7215)", c: "TRB", p: 3.80, q: 13,  w: 1.38 },
+  { m: "30216 (7216)", c: "TRB", p: 4.65, q: 13,  w: 1.62 },
+  { m: "30217 (7217)", c: "TRB", p: 5.62, q: 13,  w: 2.05 },
+  { m: "30218 (7218)", c: "TRB", p: 6.49, q: 6,   w: 2.49 },
+
+  // Tapered Roller Bearings - 33000 Series
+  { m: "33005 (3007105)", c: "TRB", p: 1.25, q: 210, w: 0.129 },
+  { m: "33006 (3007106)", c: "TRB", p: 1.36, q: 140, w: 0.2 },
+  { m: "33007 (3007107)", c: "TRB", p: 1.46, q: 90,  w: 0.25 },
+  { m: "33008 (3007108)", c: "TRB", p: 1.58, q: 90,  w: 0.306 },
+  { m: "33009 (3007109)", c: "TRB", p: 1.93, q: 50,  w: 0.398 },
+  { m: "33010 (3007110)", c: "TRB", p: 2.01, q: 50,  w: 0.433 },
+  { m: "33011 (3007111)", c: "TRB", p: 2.52, q: 28,  w: 0.651 },
+  { m: "33012 (3007112)", c: "TRB", p: 2.72, q: 28,  w: 0.71 },
+  { m: "33013 (3007113)", c: "TRB", p: 2.92, q: 28,  w: 0.78 },
+  { m: "33014 (3007114)", c: "TRB", p: 3.32, q: 28,  w: 1.1 },
+  { m: "33015 (3007115)", c: "TRB", p: 3.65, q: 16,  w: 1.15 },
+  { m: "33016 (3007116)", c: "TRB", p: 4.85, q: 16,  w: 1.6 },
+  { m: "33017 (3007117)", c: "TRB", p: 5.25, q: 13,  w: 1.69 },
+  { m: "33018 (3007118)", c: "TRB", p: 5.90, q: 13,  w: 2.19 },
+  { m: "33019 (3007119)", c: "TRB", p: 6.19, q: 6,   w: 2.3 },
+  { m: "33020 (3007120)", c: "TRB", p: 6.59, q: 6,   w: 2.38 },
+  { m: "33021 (3007121)", c: "TRB", p: 7.45, q: 6,   w: 3.04 },
+
+  // Tapered Roller Bearings - 33200 Series
+  { m: "33205 (3007205)", c: "TRB", p: 1.06, q: 90, w: 0.220 },
+  { m: "33206 (3007206)", c: "TRB", p: 1.48, q: 50, w: 0.350 },
+  { m: "33207 (3007207)", c: "TRB", p: 2.08, q: 50, w: 0.510 },
+  { m: "33208 (3007208)", c: "TRB", p: 2.29, q: 28, w: 0.718 },
+  { m: "33209 (3007209)", c: "TRB", p: 2.49, q: 28, w: 0.790 },
+  { m: "33210 (3007210)", c: "TRB", p: 2.92, q: 28, w: 0.851 },
+  { m: "33211 (3007211)", c: "TRB", p: 3.42, q: 16, w: 1.160 },
+  { m: "33212 (3007212)", c: "TRB", p: 4.55, q: 16, w: 1.550 },
+  { m: "33213 (3007213)", c: "TRB", p: 4.95, q: null, w: 1.980 },
+  { m: "33214 (3007214)", c: "TRB", p: 5.35, q: null, w: 2.090 },
+  { m: "33215 (3007215)", c: "TRB", p: 5.63, q: null, w: 2.180 },
+  { m: "33216 (3007216)", c: "TRB", p: 7.23, q: null, w: 2.900 },
+  { m: "33217 (3007217)", c: "TRB", p: 8.63, q: null, w: 3.550 },
+  { m: "33218 (3007218)", c: "TRB", p: 10.92, q: null, w: 4.550 },
+  { m: "33219 (3007219)", c: "TRB", p: 14.18, q: null, w: 5.510 },
+  { m: "33220 (3007220)", c: "TRB", p: 16.35, q: null, w: 6.700 },
+  { m: "33221 (3007221)", c: "TRB", p: 22.58, q: null, w: 8.000 },
+
+  // Tapered Roller Bearings - 33100 Series
+  { m: "33108 (3007708)", c: "TRB", p: 1.99, q: 50, w: 0.5 },
+  { m: "33109 (3007709)", c: "TRB", p: 2.19, q: 28, w: 0.534 },
+  { m: "33110 (3007710)", c: "TRB", p: 2.52, q: 28, w: 0.569 },
+  { m: "33111 (3007711)", c: "TRB", p: 3.12, q: 28, w: 0.854 },
+  { m: "33112 (3007712)", c: "TRB", p: 3.32, q: 28, w: 0.916 },
+  { m: "33113 (3007713)", c: "TRB", p: 3.92, q: 16, w: 1.27 },
+  { m: "33114 (3007714)", c: "TRB", p: 4.55, q: 16, w: 1.68 },
+  { m: "33115 (3007715)", c: "TRB", p: 4.75, q: 13, w: 1.77 },
+  { m: "33116 (3007716)", c: "TRB", p: 5.55, q: 13, w: 1.87 },
+  { m: "33117 (3007717)", c: "TRB", p: 7.03, q: 6,  w: 2.43 },
+  { m: "33118 (3007718)", c: "TRB", p: 7.63, q: 6,  w: 3.11 },
+  { m: "33119 (3007719)", c: "TRB", p: 9.94, q: null, w: 3.94 },
+  { m: "33120 (3007720)", c: "TRB", p: 11.74, q: null, w: 4.3 },
+  { m: "33121 (3007721)", c: "TRB", p: 13.46, q: null, w: 5.3 },
+  { m: "33122 (3007722)", c: "TRB", p: 14.81, q: null, w: 5.5 },
+  { m: "33124 (3007724)", c: "TRB", p: 19.69, q: null, w: 7.7 },
+
+  // Tapered Roller Bearings - 32000X Series
+  { m: "32004X (2007104)", c: "TRB", p: 0.63, q: 300, w: 0.097 },
+  { m: "32005X (2007105)", c: "TRB", p: 0.65, q: 210, w: 0.112 },
+  { m: "32006X (2007106)", c: "TRB", p: 0.86, q: 140, w: 0.17 },
+  { m: "32007X (2007107)", c: "TRB", p: 0.98, q: 140, w: 0.224 },
+  { m: "32008X (2007108)", c: "TRB", p: 1.08, q: 90,  w: 0.271 },
+  { m: "32009X (2007109)", c: "TRB", p: 1.26, q: 90,  w: 0.3351 },
+  { m: "32010X (2007110)", c: "TRB", p: 1.43, q: 50,  w: 0.374 },
+  { m: "32011X (2007111)", c: "TRB", p: 1.81, q: 50,  w: 0.557 },
+  { m: "32012X (2007112)", c: "TRB", p: 2.02, q: 28,  w: 0.58 },
+  { m: "32013X (2007113)", c: "TRB", p: 2.12, q: 28,  w: 0.629 },
+  { m: "32014X (2007114)", c: "TRB", p: 2.72, q: 28,  w: 0.84 },
+  { m: "32015X (2007115)", c: "TRB", p: 3.32, q: 16,  w: 0.888 },
+  { m: "32016X (2007116)", c: "TRB", p: 3.85, q: 16,  w: 1.28 },
+  { m: "32017X (2007117)", c: "TRB", p: 3.80, q: 16,  w: 1.3137 },
+  { m: "32018X (2007118)", c: "TRB", p: 4.85, q: 13,  w: 1.74 },
+  { m: "32019X (2007119)", c: "TRB", p: 5.23, q: 13,  w: 1.81 },
+
+  // Tapered Roller Bearings - 7800 Series (blank carton qty & weight)
+  { m: "7813", c: "TRB", p: 3.40, q: null, w: null },
+  { m: "7815", c: "TRB", p: 6.40, q: null, w: null },
+  { m: "7816", c: "TRB", p: 6.60, q: null, w: null },
+  { m: "7819", c: "TRB", p: 9.00, q: null, w: null },
+  { m: "7821", c: "TRB", p: 11.60, q: null, w: null },
+
+  // Tapered Roller Bearings - 31300 Series
+  { m: "31303 (27303)", c: "TRB", p: 0.85, q: 210, w: 0.127 },
+  { m: "31304 (27304)", c: "TRB", p: 1.15, q: 210, w: 0.166 },
+  { m: "31305 (27305)", c: "TRB", p: 1.46, q: 140, w: 0.260 },
+  { m: "31306 (27306)", c: "TRB", p: 1.80, q: 90,  w: 0.383 },
+  { m: "31307 (27307)", c: "TRB", p: 2.09, q: 50,  w: 0.510 },
+  { m: "31308 (27308)", c: "TRB", p: 2.89, q: 50,  w: 0.975 },
+  { m: "31309 (27309)", c: "TRB", p: 3.32, q: 28,  w: 0.935 },
+  { m: "31310 (27310)", c: "TRB", p: 3.92, q: 28,  w: 1.250 },
+  { m: "31311 (27311)", c: "TRB", p: 4.76, q: 16,  w: 1.560 },
+  { m: "31312 (27312)", c: "TRB", p: 5.92, q: 16,  w: 1.950 },
+  { m: "31313 (27313)", c: "TRB", p: 6.77, q: 13,  w: 2.350 }
+];
+
+let activeCat = "ALL";
+let cart = [];
+
+// Tab Switching
+document.getElementById("filterTabs").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("tab")) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  e.target.classList.add("active");
+  activeCat = e.target.dataset.cat;
+  renderTable();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderTable);
+
+function renderTable() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const tbody = document.getElementById("catalogBody");
+  const notFoundBox = document.getElementById("notFoundBox");
+
+  const filtered = BEARINGS.filter(item => {
+    const matchCat = activeCat === "ALL" || item.c === activeCat;
+    const matchQ = !q || item.m.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = "";
+    notFoundBox.style.display = "block";
+    document.getElementById("missingModelText").textContent = document.getElementById("searchInput").value.trim();
+    document.getElementById("directContactReveal").style.display = "none";
+    const msg = encodeURIComponent(`Hi YesBearing, I'm looking for bearing model: ${document.getElementById("searchInput").value.trim()}. Could you please check availability and price?`);
+    document.getElementById("missingWaLink").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    document.getElementById("missingEmailLink").href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Bearing Inquiry: " + document.getElementById("searchInput").value.trim())}&body=${msg}`;
+    return;
+  }
+
+  notFoundBox.style.display = "none";
+
+  // Limit initial display to 25 rows when search is empty to keep page clean & fast
+  const displayList = q ? filtered : filtered.slice(0, 25);
+
+  tbody.innerHTML = displayList.map((item, idx) => {
+    const typeLabel = item.c === "DGBB" ? "Deep Groove Ball" : "Tapered Roller";
+    const ctnText = item.q !== null ? `${item.q} pcs` : `<span class="na-tag">On Request</span>`;
+    const wtText = item.w !== null ? `${item.w} kg` : `<span class="na-tag">On Request</span>`;
+    return `
+      <tr>
+        <td><strong>${item.m}</strong></td>
+        <td>${typeLabel}</td>
+        <td class="price-cell">$${item.p.toFixed(2)}</td>
+        <td>${ctnText}</td>
+        <td>${wtText}</td>
+        <td><input type="number" min="1" value="${item.q || 100}" class="qty-input" id="qty-${idx}" oninput="updateRowPreview(${idx}, ${item.p}, ${item.w})" /></td>
+        <td id="prev-${idx}" style="font-weight:700; color:#0f2a4a;">$${((item.q || 100) * item.p).toFixed(2)}</td>
+        <td><button class="btn btn-primary" style="padding:6px 12px; font-size:0.84rem;" onclick="addToCart('${item.m}', ${idx})">+ Add</button></td>
+      </tr>
+    `;
+  }).join("");
+
+  if (!q && filtered.length > 25) {
+    tbody.innerHTML += `<tr><td colspan="8" style="text-align:center; color:#64748b; padding:12px;">Showing top 25 of ${filtered.length} models. Use the search box above to find any specific model instantly.</td></tr>`;
+  }
+}
+
+function updateRowPreview(idx, price, weight) {
+  const qty = Math.max(1, parseInt(document.getElementById(`qty-${idx}`).value) || 0);
+  const el = document.getElementById(`prev-${idx}`);
+  el.textContent = `$${(qty * price).toFixed(2)}`;
+}
+
+function toggleDirectContact(show) {
+  const reveal = document.getElementById("directContactReveal");
+  if (show) {
+    reveal.style.display = "block";
+  } else {
+    document.getElementById("notFoundBox").style.display = "none";
+    document.getElementById("searchInput").value = "";
+    renderTable();
+  }
+}
+
+function addToCart(model, idx) {
+  const qtyInput = document.getElementById(`qty-${idx}`);
+  const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+  const item = BEARINGS.find(b => b.m === model);
+  if (!item) return;
+
+  const existing = cart.find(c => c.m === model);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ ...item, qty });
+  }
+  renderCart();
+}
+
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function renderCart() {
+  const tbody = document.getElementById("rfqBody");
+  document.getElementById("cartCount").textContent = cart.length;
+
+  if (cart.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b; padding:20px;">No items added yet. Enter a quantity above and click "+ Add".</td></tr>`;
+    document.getElementById("sumQty").textContent = "0 pcs";
+    document.getElementById("sumPrice").textContent = "$0.00";
+    document.getElementById("sumWeight").textContent = "0.00 kg";
+    document.getElementById("sumCartons").textContent = "0 ctns";
+    return;
+  }
+
+  let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0, hasMissingW = false, hasMissingQ = false;
+
+  tbody.innerHTML = cart.map((item, i) => {
+    const subP = item.qty * item.p;
+    const subW = item.w !== null ? item.qty * item.w : null;
+    const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
+
+    totalQty += item.qty;
+    totalPrice += subP;
+    if (subW !== null) totalWeight += subW; else hasMissingW = true;
+    if (subC !== null) totalCartons += subC; else hasMissingQ = true;
+
+    return `
+      <tr>
+        <td><strong>${item.m}</strong></td>
+        <td>$${item.p.toFixed(2)}</td>
+        <td>${item.qty}</td>
+        <td><strong>$${subP.toFixed(2)}</strong></td>
+        <td>${subW !== null ? subW.toFixed(2) + " kg" : `<span class="na-tag">N/A</span>`}</td>
+        <td>${subC !== null ? subC + " ctns" : `<span class="na-tag">N/A</span>`}</td>
+        <td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="removeFromCart(${i})">Remove</button></td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("sumQty").textContent = `${totalQty} pcs`;
+  document.getElementById("sumPrice").textContent = `$${totalPrice.toFixed(2)}`;
+  document.getElementById("sumWeight").textContent = `${totalWeight.toFixed(2)} kg${hasMissingW ? "+" : ""}`;
+  document.getElementById("sumCartons").textContent = `${totalCartons} ctns${hasMissingQ ? "+" : ""}`;
+}
+
+function buildTextSummary() {
+  let lines = [
+    `YESBEARING.COM - BEARING QUOTE ESTIMATE`,
+    `Website: https://${SITE_DOMAIN} | Email: ${CONTACT_EMAIL} | WhatsApp: +${WA_NUMBER}`,
+    `Date: ${new Date().toISOString().slice(0, 10)}`,
+    `------------------------------------------------------------`
+  ];
+  let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0;
+  cart.forEach(item => {
+    const subP = item.qty * item.p;
+    const subW = item.w !== null ? item.qty * item.w : null;
+    const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
+    totalQty += item.qty;
+    totalPrice += subP;
+    if (subW !== null) totalWeight += subW;
+    if (subC !== null) totalCartons += subC;
+    lines.push(`${item.m} | Qty: ${item.qty} | Unit: $${item.p.toFixed(2)} | Subtotal: $${subP.toFixed(2)} | Wt: ${subW !== null ? subW.toFixed(2)+"kg" : "N/A"} | Ctns: ${subC !== null ? subC : "N/A"}`);
+  });
+  lines.push(`------------------------------------------------------------`);
+  lines.push(`TOTAL: ${totalQty} pcs | Est. Amount: $${totalPrice.toFixed(2)} USD | Est. Weight: ${totalWeight.toFixed(2)} kg | Est. Cartons: ${totalCartons}`);
+  lines.push(`Note: Provide your China warehouse/forwarder address for local delivery, or contact us for international express/air freight estimates.`);
+  lines.push(`Source: ${SITE_DOMAIN} | ${CONTACT_EMAIL}`);
+  return lines.join("\n");
+}
+
+function downloadTXT() {
+  if (cart.length === 0) return alert("Please add at least one bearing model first.");
+  const blob = new Blob([buildTextSummary()], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `yesbearing-quote-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+
+function downloadPDF() {
+  if (cart.length === 0) return alert("Please add at least one bearing model first.");
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // Diagonal Watermark across the page
+  doc.saveGraphicsState();
+  doc.setTextColor(215, 222, 232);
+  doc.setFontSize(22);
+  for (let y = 60; y <= 260; y += 65) {
+    doc.text(`${SITE_DOMAIN}  |  ${CONTACT_EMAIL}`, 30, y, { angle: 28 });
+  }
+  doc.restoreGraphicsState();
+
+  // Header
+  doc.setTextColor(15, 42, 74);
+  doc.setFontSize(18);
+  doc.text("YESBEARING.COM - QUOTE ESTIMATE", 14, 20);
+  doc.setFontSize(10);
+  doc.setTextColor(80, 80, 80);
+  doc.text(`Website: https://${SITE_DOMAIN}  |  Email: ${CONTACT_EMAIL}  |  WhatsApp: +${WA_NUMBER}`, 14, 27);
+  doc.text(`Date: ${new Date().toISOString().slice(0, 10)}`, 14, 33);
+
+  // Table Header
+  let y = 45;
+  doc.setFontSize(9.5);
+  doc.setTextColor(15, 42, 74);
+  doc.text("Model", 14, y);
+  doc.text("Unit ($)", 75, y);
+  doc.text("Qty", 98, y);
+  doc.text("Subtotal ($)", 118, y);
+  doc.text("Weight (kg)", 148, y);
+  doc.text("Est. Ctns", 178, y);
+  doc.line(14, y + 2, 196, y + 2);
+  y += 9;
+
+  doc.setTextColor(30, 41, 59);
+  let totalQty = 0, totalPrice = 0, totalWeight = 0, totalCartons = 0;
+
+  cart.forEach(item => {
+    if (y > 265) { doc.addPage(); y = 25; }
+    const subP = item.qty * item.p;
+    const subW = item.w !== null ? item.qty * item.w : null;
+    const subC = item.q !== null ? Math.ceil(item.qty / item.q) : null;
+    totalQty += item.qty;
+    totalPrice += subP;
+    if (subW !== null) totalWeight += subW;
+    if (subC !== null) totalCartons += subC;
+
+    doc.text(String(item.m), 14, y);
+    doc.text(`$${item.p.toFixed(2)}`, 75, y);
+    doc.text(String(item.qty), 98, y);
+    doc.text(`$${subP.toFixed(2)}`, 118, y);
+    doc.text(subW !== null ? subW.toFixed(2) : "N/A", 148, y);
+    doc.text(subC !== null ? String(subC) : "N/A", 178, y);
+    y += 8;
+  });
+
+  doc.line(14, y, 196, y);
+  y += 8;
+  doc.setFontSize(10.5);
+  doc.setTextColor(15, 42, 74);
+  doc.text(`TOTAL: ${totalQty} pcs   |   Est. Amount: $${totalPrice.toFixed(2)} USD   |   Est. Weight: ${totalWeight.toFixed(2)} kg   |   Est. Cartons: ${totalCartons}`, 14, y);
+
+  y += 12;
+  doc.setFontSize(8.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text("Shipping: Provide your China warehouse or freight forwarder address for local delivery. Contact us for international express/air freight estimates.", 14, y);
+  doc.text(`Disclaimer: Reference quote generated on ${SITE_DOMAIN}. Contact ${CONTACT_EMAIL} or WhatsApp +${WA_NUMBER} to confirm stock & final price.`, 14, y + 6);
+
+  doc.save(`yesbearing-quote-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+function sendRFQWhatsApp() {
+  if (cart.length === 0) return alert("Please add at least one bearing model first.");
+  const msg = encodeURIComponent(buildTextSummary());
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
+}
+
+function sendRFQEmail() {
+  if (cart.length === 0) return alert("Please add at least one bearing model first.");
+  const subject = encodeURIComponent(`Bearing RFQ Estimate - yesbearing.com`);
+  const body = encodeURIComponent(buildTextSummary());
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+// Init
+renderTable();
+</script>
+</body>
+</html>
