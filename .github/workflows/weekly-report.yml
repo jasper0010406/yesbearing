@@ -2,8 +2,12 @@ name: Weekly GA4 & GSC Report
 
 on:
   schedule:
+    # 每周一北京时间 09:00 运行（UTC 01:00）
     - cron: '0 1 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   send-report:
@@ -31,3 +35,29 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python .github/scripts/send_weekly_report.py
+
+      - name: Heartbeat commit every 50 days
+        run: |
+          HEARTBEAT_FILE=".github/heartbeat.txt"
+          NOW_EPOCH=$(date +%s)
+          if [ -f "$HEARTBEAT_FILE" ]; then
+            LAST_EPOCH=$(head -n 1 "$HEARTBEAT_FILE" | tr -d '[:space:]')
+          else
+            LAST_EPOCH=0
+          fi
+
+          # 50 天 = 4320000 秒
+          if [ $((NOW_EPOCH - LAST_EPOCH)) -ge 4320000 ]; then
+            {
+              echo "$NOW_EPOCH"
+              echo "last_heartbeat_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            } > "$HEARTBEAT_FILE"
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$HEARTBEAT_FILE"
+            git commit -m "chore: heartbeat keepalive"
+            git push
+          else
+            echo "Skip heartbeat commit (less than 50 days since last heartbeat)."
+          fi
